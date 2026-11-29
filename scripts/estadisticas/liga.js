@@ -379,10 +379,19 @@ function jornadasDelGrupo({ clave, equipos, juegos, aplazados = [], hoy = hoyMad
   return { jornadas, descansan, aplazados: enJornada, avisos, errores, textos };
 }
 
-/** Validación de sumas de las hojas leídas: error en los grupos nuestros (G1/G2), aviso en los ajenos (D183). */
-function validarPartidos(partidos) {
+/** Validación de sumas de las hojas leídas: error en los grupos nuestros (G1/G2), aviso en los ajenos (D183).
+ *  `excepciones` (liga.excepciones_sumas de temporadas.json): descuadres de origen que Iván acepta hoja a hoja. Cada una
+ *  casa con UN error exacto ({fichero, equipo, campo, suma, total}; el fichero lleva el hash de su contenido) y lo pasa a
+ *  aviso; nada más cambia. Primera: la falta sin jugador de Craps en la J7 de G2 (Iván, 29/11/2026). */
+function validarPartidos(partidos, excepciones = []) {
   const errores = [], avisos = [];
-  for (const p of partidos) (p.grupo.ajeno ? avisos : errores).push(...validarSumas(p.hoja).map(e => (p.grupo.ajeno ? `Liga ${p.grupo.clave}: ${e}` : e)));
+  const aceptada = e => excepciones.find(x => e === `${x.fichero}: ${x.equipo}: la suma de ${x.campo} por jugador (${x.suma}) no es el total (${x.total}).`);
+  for (const p of partidos) for (const e of validarSumas(p.hoja)) {
+    const x = !p.grupo.ajeno && aceptada(e);
+    if (p.grupo.ajeno) avisos.push(`Liga ${p.grupo.clave}: ${e}`);
+    else if (x) avisos.push(`Liga ${p.grupo.clave}: ${e} Aceptado por excepción (${x.autorizado_por}: ${x.motivo}).`);
+    else errores.push(e);
+  }
   return { errores, avisos };
 }
 
@@ -395,7 +404,7 @@ function construir(temporada, { hoy = hoyMadrid() } = {}) {
   const { partidos, errores: eLectura } = leerFuentes(temporada, ctx);
   errores.push(...eLectura);
   // En los grupos ajenos (D183) una hoja descuadrada en origen (la FBM) es un aviso: no puede parar la publicación de G1 y G2.
-  const v = validarPartidos(partidos);
+  const v = validarPartidos(partidos, cfgLiga.excepciones_sumas || []);
   errores.push(...v.errores); avisos.push(...v.avisos);
 
   // Resultados oficiales SIN HOJA de los grupos ajenos (fuentes_fbm/<temporada>/resultados_sin_hoja.csv, fuera de git): un

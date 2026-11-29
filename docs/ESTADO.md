@@ -2,6 +2,20 @@
 
 > Foto de qué está hecho HOY. Se actualiza en cada sesión.
 
+## Jornada 7 (29/11/2026), cargada el mismo domingo, pend. acta (D205) — `datos/jornada-7`
+
+- **Hojas:** Google Drive para escritorio no estaba arrancado (sin unidad `I:`). Arrancado con `launch.bat`; en segundos montó `I:\Mi unidad\Descargas aficion fbm` con las 26 hojas `estadisticaPartido_29112026*`. Están las dos nuestras: **MdA vs Wild Boys** (G1) y **MdL vs Castañazo** (G2).
+- **`npm run jornada`** (normal, no `--no-interactivo`: sin acta la rutina A para por D66). Copió 20 hojas: las 2 nuestras, 8 de liga de G1/G2 (las 10 de la J7, completas) y 10 de G5–G6. **Nuestras hojas cuadran** (suma por jugador = TOTALES):
+  - **G1 J7 MdA 68–28 Wild Boys** (14:00, P2). Sin acta todavía: «pend. acta» (D71 ampliada, D205).
+  - **G2 J7 MdL 55–64 Castañazo** (11:30, P2). Igual, «pend. acta».
+- **Parada y excepción (D205):** la hoja de La Cancha Roja – Craps (G2) trae en Craps 13 faltas en TOTALES y 12 sumando jugadores; puntos y tiros cuadran. Paraba la liga entera. Iván eligió una excepción **solo para esa hoja** (`liga.excepciones_sumas` en `temporadas.json`; `validarPartidos` la pasa a aviso solo con ese error exacto). Con ella, la segunda pasada escribió `liga_2026-27.json` (191 hojas).
+- **Sin casar con ficha: ninguno.** Las 19 líneas nuestras (9 de MdA, 10 de MdL) tienen `person_id`; `check:personas` OK.
+- **Hojas apartadas, sin cargar** (siguen en la carpeta de Drive): 5 de G3 de hoy y 4 de G3 del 23/11 («juega más de un partido en la J06»: la deducción por cabeceras no encaja en G3) y 1 de G4 de hoy (1 de 5 partidos de su J07). Para cargarlas hay que apuntarlas en `jornadas_hojas.csv` o usar `--jornada N`. Avisos de sumas en G3 y G5 (ajenos, solo aviso, ya estaban).
+- **Producción:** `db:liga` (193 partidos, 3194 filas de jugador) y `db:asistencia` con `--confirmar` del real; `verificar_jornada.mjs base` en verde (los 10 partidos de G1/G2 de la J7 con su marcador y sus filas).
+- **Comprobado con SQL de solo lectura:** en `liga_partidos`, MdA 68–28 Wild Boys con 17 líneas en `liga_estadisticas_jugador` y MdL 55–64 Castañazo con 18; la suma de puntos de las líneas da el marcador de cada equipo. `fantasy_pendientes()` devuelve **2026-11-29** (la tarea de MdFantasy la puntuará; aún no estaba en `fantasy_jornadas`). Es la primera jornada que puntúa para los mánagers.
+- **Pruebas en local** (norma 15.5: `--lista` elegía 14): `test:hojas-ajenas` (con los casos nuevos 6c/6d), `test:regresion`, `test:liga`, `test:privacidad`, `check:historia`, `check:copias`, `check:personas`, `check:datos`, `test:datos`, `test:duplicados`, `test:rutina-a`, `pruebas:liga` y `pruebas:privacidad`, en verde. Lo demás, en Actions.
+- **Pendiente:** las actas de la J7 (el lunes); la rutina A las enlaza y quita el «pend. acta». Sin navegador contra producción (D179).
+
 ## Resumen del bloque del 24 al 26/11/2026 (PR #95 a #105): qué cambió para el jugador
 
 **Origen:** el 24/11 un jugador tocó «Responder al domingo» en el iPhone y no vio nada, y el domingo anterior creyó haber respondido y no constaba. No había ningún error: había esperas sin ninguna señal en pantalla, y una navegación que se quedaba dentro del móvil.

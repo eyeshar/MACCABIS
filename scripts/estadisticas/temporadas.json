@@ -77,6 +77,18 @@
    "puntos_derrota": 1,
    "incomparecencias": [],
    "puntos_oficiales": {},
+   "_nota_excepciones_sumas": "Descuadres de origen (la hoja de la FBM) en G1/G2 que Iván acepta hoja a hoja ({fichero, equipo, campo, suma, total, motivo, autorizado_por}). Cada una pasa a aviso solo ese error exacto; el fichero lleva el hash de su contenido. No es una regla general.",
+   "excepciones_sumas": [
+    {
+     "fichero": "liga_J07_G2_la-cancha-roja_vs_craps_0effb813.xlsx",
+     "equipo": "CRAPS",
+     "campo": "fc",
+     "suma": 12,
+     "total": 13,
+     "motivo": "una falta del total sin jugador (probablemente de banquillo o técnica); puntos y tiros cuadran",
+     "autorizado_por": "Iván, 29/11/2026"
+    }
+   ],
    "_nota_aplazados": "Partidos de G1/G2 que la app lista «No comenzado» con fecha futura o sin fecha ({grupo, jornada, local, visitante, fecha: 'aaaa-mm-dd' o null, nota}). Mientras no tengan hoja y su fecha no haya pasado salen como «aplazado»: no cuentan como «faltan hojas» ni como descanso. Su hoja, cuando llegue, va a su jornada, no a la última jugada.",
    "aplazados": [
     {

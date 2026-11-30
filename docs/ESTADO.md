@@ -2,6 +2,14 @@
 
 > Foto de qué está hecho HOY. Se actualiza en cada sesión.
 
+## G3 J6 completa: incomparecencia de Café Hnos. Velasco Settas (30/11/2026; D206, D74) — publicada por la rutina A (`d15653d`)
+
+- **El partido que faltaba** (Iván, 30/11, comprobado en la app Afición FBM): **G3 J6, domingo 22/11/2026, 14:00, Café Hnos. Velasco Settas – Guindillas**, incomparecencia de Café Hnos. (su bloque sale vacío en la app). **Descansó Sainz de Vicuña.** No hay hoja bajada ni hace falta; si algún día se baja, D206 la aparta con aviso.
+- **`jornadas_hojas.csv`** (Drive; copia previa en el scratchpad de la sesión): una línea sin `archivo`, con el marcador oficial y `motivo` incomparecencia, como la de G4 J7. `npm run jornada` la copió a `fuentes_fbm/2026-27/resultados_sin_hoja.csv` con `pts_no_presentado` vacío («pendiente de la oficial», D74).
+- **Publicada desde `Maccabis-rutina-a`** (en seco y luego de verdad, D114): «Liga actualizada (1 fichero nuevo, sin partidos nuestros nuevos)». `db:liga`, `db:asistencia`, `verificar_jornada` base y una petición a `/liga` (D179): todo OK.
+- **Base (solo lectura):** **G3 J6 con 5 partidos**; la incomparecencia, fecha 22/11, sin hoja y sin líneas de jugador.
+- **Queda:** `pts_no_presentado` de Café Hnos. (G3 J6) y de Panathimankos B (G4 J7), cuando la clasificación oficial lo diga.
+
 ## Jornada 7 con actas, G3 y la incomparecencia de G4 (30/11/2026; D206, D207) — PR #107 y #108 MERGEADOS (Actions en verde); publicada por la rutina A (`33413c2`)
 
 - **Por qué paró la rutina A a las 13:00:** la hoja de Craps (D205 estaba solo en el PR #107, sin mergear) y la hoja de la FBM de **G4 J7 Panathimankos B – The Molochofff Cocktail**, que es una incomparecencia (app Afición FBM) y la FBM la genera con el bloque de Panathimankos B vacío y 0-0. A las 9:45 había parado por faltar las actas (normal).
@@ -9,7 +17,7 @@
 - **`jornadas_hojas.csv`** (Drive; copia previa en el scratchpad de la sesión): la incomparecencia de G4 J7 (sin `pts_no_presentado`: sale de la clasificación oficial, D74) y las **9 hojas de G3** que quedan demostradas: J6 Estrella Negra–Guerreros Master, Superlosers–Mo Es Mo, SPV–Panathimankos A, Beberly-Tronas–Los Ángeles de Juanas; J7 Sainz de Vicuña–SPV, Panathimankos A–Superlosers, Mo Es Mo–Beberly-Tronas, Los Ángeles de Juanas–Café Hnos. Velasco Settas, Guindillas–Estrella Negra (descansa Guerreros Master). Todas sin `archivo` (casan por equipos con cualquier copia).
 - **Publicada desde `Maccabis-rutina-a`** (en seco y luego de verdad, D114): «Jornada 7 publicada: MdA 68–28 Wild Boys · MdL 55–64 Castañazo». Actas **392931** (MdA, 68 = 68) y **393061** (MdL, 55 = 55) enlazadas: **sin «pend. acta»**, hora y pista del acta (MORATALAZ P2). `db:liga` (207 partidos, 3388 filas), `db:asistencia`, `verificar_jornada` base y una petición a `/liga` (D179): todo OK.
 - **Base (solo lectura):** G4 J7, 5 partidos; la incomparecencia, sin líneas de jugador. G3 J6, 4 partidos; G3 J7, 5. MdFantasy: el 29/11 se puntuó el domingo a las 18:30, sin nombres sin casar; ya no queda pendiente.
-- **Falta en G3 J6 un partido** (no es solo un descanso: con 11 equipos van 5 partidos y hay 4 hojas). Sin hoja quedan Guindillas, Café Hnos. Velasco Settas y Sainz de Vicuña; Guindillas–Sainz ya se jugó (J2), así que es **Guindillas – Café Hnos.** (descansa Sainz) **o Café Hnos. – Sainz de Vicuña** (descansa Guindillas). Los datos no lo deciden: hay que mirarlo en la app y bajar la hoja (o apuntarlo como sin hoja / incomparecencia).
+- **(Cerrado el 30/11, entrada de arriba: era Café Hnos. – Guindillas, incomparecencia.)** **Falta en G3 J6 un partido** (no es solo un descanso: con 11 equipos van 5 partidos y hay 4 hojas). Sin hoja quedan Guindillas, Café Hnos. Velasco Settas y Sainz de Vicuña; Guindillas–Sainz ya se jugó (J2), así que es **Guindillas – Café Hnos.** (descansa Sainz) **o Café Hnos. – Sainz de Vicuña** (descansa Guindillas). Los datos no lo deciden: hay que mirarlo en la app y bajar la hoja (o apuntarlo como sin hoja / incomparecencia).
 - **Avisos que no paran** (grupos ajenos, solo aviso): sumas de faltas en hojas de G3 (J6 y J7) y G5, como las de antes.
 
 ## Jornada 7 (29/11/2026), cargada el mismo domingo, pend. acta (D205) — `datos/jornada-7`

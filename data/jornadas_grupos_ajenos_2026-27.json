@@ -203,6 +203,78 @@
       "comprobado": true
     },
     {
+      "grupo": "G3",
+      "jornada": 6,
+      "local": "ESTRELLA NEGRA",
+      "visitante": "GUERREROS MASTER",
+      "hoja": "liga_J06_G3_estrella-negra_vs_guerreros-master_01a8c6b4.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 6,
+      "local": "SUPERLOSERS",
+      "visitante": "MO ES MO",
+      "hoja": "liga_J06_G3_superlosers_vs_mo-es-mo_6f97c10f.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 6,
+      "local": "SPV",
+      "visitante": "PANATHIMANKOS A",
+      "hoja": "liga_J06_G3_spv_vs_panathimankos-a_1415e873.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 6,
+      "local": "BEBERLY-TRONAS",
+      "visitante": "LOS ANGELES DE JUANAS",
+      "hoja": "liga_J06_G3_beberly-tronas_vs_los-angeles-de-juanas_17792c33.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 7,
+      "local": "PANATHIMANKOS A",
+      "visitante": "SUPERLOSERS",
+      "hoja": "liga_J07_G3_panathimankos-a_vs_superlosers_39b60f03.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 7,
+      "local": "GUINDILLAS",
+      "visitante": "ESTRELLA NEGRA",
+      "hoja": "liga_J07_G3_guindillas_vs_estrella-negra_f774a9e2.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 7,
+      "local": "SAINZ DE VICUÑA",
+      "visitante": "SPV",
+      "hoja": "liga_J07_G3_sainz-de-vicuna_vs_spv_0803140a.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 7,
+      "local": "MO ES MO",
+      "visitante": "BEBERLY-TRONAS",
+      "hoja": "liga_J07_G3_mo-es-mo_vs_beberly-tronas_b75e7919.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 7,
+      "local": "LOS ANGELES DE JUANAS",
+      "visitante": "CAFÉ HNOS. VELASCO SETTAS",
+      "hoja": "liga_J07_G3_los-angeles-de-juanas_vs_cafe-hnos-velasco-settas_195ac807.xlsx",
+      "comprobado": true
+    },
+    {
       "grupo": "G4",
       "jornada": 1,
       "local": "MAD FLOWERS",
@@ -440,6 +512,38 @@
       "local": "PUMAS RABIOSOS",
       "visitante": "PANATHIMANKOS B",
       "hoja": "liga_J06_G4_pumas-rabiosos_vs_panathimankos-b_fad4075f.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G4",
+      "jornada": 7,
+      "local": "PROYECTO DARWIN II",
+      "visitante": "PUMAS RABIOSOS",
+      "hoja": "liga_J07_G4_proyecto-darwin-ii_vs_pumas-rabiosos_0b3d59ff.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G4",
+      "jornada": 7,
+      "local": "OLMOS RENACIDOS",
+      "visitante": "UNICAJA DE CERVEZAS",
+      "hoja": "liga_J07_G4_olmos-renacidos_vs_unicaja-de-cervezas_19a9f69f.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G4",
+      "jornada": 7,
+      "local": "KRIPTOS TABERNA DE LA QUINA",
+      "visitante": "HIPERDESGUACE VICALVARO",
+      "hoja": "liga_J07_G4_kriptos-taberna-de-la-quina_vs_hiperdesguace-vicalvaro_face5c7f.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G4",
+      "jornada": 7,
+      "local": "MAD FLOWERS",
+      "visitante": "ARTIC YONKIS",
+      "hoja": "liga_J07_G4_mad-flowers_vs_artic-yonkis_0a4a7d20.xlsx",
       "comprobado": true
     },
     {
@@ -1019,6 +1123,18 @@
       "huecos": []
     },
     {
+      "grupo": "G3",
+      "jornada": 6,
+      "descansa": null,
+      "huecos": []
+    },
+    {
+      "grupo": "G3",
+      "jornada": 7,
+      "descansa": "GUERREROS MASTER",
+      "huecos": []
+    },
+    {
       "grupo": "G4",
       "jornada": 1,
       "descansa": "UNICAJA DE CERVEZAS",
@@ -1053,6 +1169,20 @@
       "jornada": 6,
       "descansa": "PROYECTO DARWIN II",
       "huecos": []
+    },
+    {
+      "grupo": "G4",
+      "jornada": 7,
+      "descansa": "IMSERSO",
+      "huecos": [
+        {
+          "local": "PANATHIMANKOS B",
+          "visitante": "THE MOLOCHOFFF COCKTAIL",
+          "motivo": "incomparecencia",
+          "nota": "incomparecencia de PANATHIMANKOS B: no genera hoja (D29)",
+          "comprobado": true
+        }
+      ]
     },
     {
       "grupo": "G5",

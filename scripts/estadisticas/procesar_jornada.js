@@ -229,6 +229,18 @@ async function recoger(o) {
         const enReg = jornadasAjenas.enManifiesto(ajenas.manifiesto.entradas, path.basename(f), g, local, visitante);
         if (enReg && (enReg.grupo !== g || normEquipo(enReg.local) !== normEquipo(local) || normEquipo(enReg.visitante) !== normEquipo(visitante)))
           duda(`${f}: ${jornadasAjenas.MANIFIESTO} (línea ${enReg.linea}) dice ${enReg.grupo} ${enReg.local} - ${enReg.visitante}, pero la hoja es ${g} ${local} - ${visitante}.`);
+        // Una incomparecencia apuntada en el registro manda sobre la hoja que la FBM genera igualmente para ese partido, con el
+        // bloque del que no se presentó vacío (D29: una incomparecencia no genera hoja; G4 J7, 30/11/2026, D206): la hoja se
+        // aparta con aviso y vale la línea del registro. Una hoja con jugadores en los dos bloques contradice al registro: duda.
+        if (enReg && enReg.sinHoja) {
+          const s = enReg.sinHoja, vacio = id.hoja.equipos.find(e => !e.jugadores.length);
+          if (s.motivo === 'incomparecencia' && vacio) {
+            aviso(`${f} (${g} ${local} - ${visitante}): ${jornadasAjenas.MANIFIESTO} (línea ${enReg.linea}) lo apunta como incomparecencia de ${s.no_presentado} y la hoja de la FBM trae vacío el bloque de ${vacio.nombre}: no se carga la hoja; vale el registro.`);
+          } else {
+            duda(`${f} (${g} ${local} - ${visitante}): ${jornadasAjenas.MANIFIESTO} (línea ${enReg.linea}) lo apunta como ${s.motivo === 'incomparecencia' ? 'incomparecencia' : 'partido sin hoja'}, pero la hoja trae jugadores de los dos equipos. Decide cuál vale; no se copia.`);
+          }
+          continue;
+        }
         const enDatos = jornadasAjenas.buscar(ajenas.datos, g, local, visitante);
         const jor = o.jornadaForzada || (enReg && enReg.grupo === g ? enReg.jornada : null) || (enDatos ? enDatos.jornada : null);
         if (jor && enDatos && enDatos.jornada !== jor)

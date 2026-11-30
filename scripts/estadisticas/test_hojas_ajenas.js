@@ -99,6 +99,14 @@ const escribe = (dir, nombre, bytes) => { fs.mkdirSync(dir, { recursive: true })
   const ajeno = validarPartidos([{ grupo: { clave: 'G3', ajeno: true }, hoja: mala }]);
   ok(nuestro.errores.length > 0 && nuestro.avisos.length === 0, '6. hoja descuadrada en G1/G2: error (para la rutina)');
   ok(ajeno.errores.length === 0 && ajeno.avisos.length > 0, '6b. hoja descuadrada en G3-G6: solo aviso');
+  // 6c. Excepción de temporadas.json (liga.excepciones_sumas): pasa a aviso solo ESE error exacto (fichero, equipo, campo y cifras).
+  const t = mala.equipos[0].totales.fc, sumaFc = t - 1;
+  const exc = { fichero: 'x.xlsx', equipo: mala.equipos[0].nombre, campo: 'fc', suma: sumaFc, total: t, motivo: 'prueba', autorizado_por: 'prueba' };
+  const conExc = validarPartidos([{ grupo: { clave: 'G1', ajeno: false }, hoja: mala }], [exc]);
+  ok(conExc.errores.length === 0 && conExc.avisos.length === 1, '6c. excepción exacta: el descuadre pasa a aviso');
+  const otraCifra = validarPartidos([{ grupo: { clave: 'G1', ajeno: false }, hoja: mala }], [{ ...exc, total: t + 1 }]);
+  const otroFichero = validarPartidos([{ grupo: { clave: 'G1', ajeno: false }, hoja: mala }], [{ ...exc, fichero: 'y.xlsx' }]);
+  ok(otraCifra.errores.length > 0 && otroFichero.errores.length > 0, '6d. excepción con otra cifra u otro fichero: sigue siendo error');
 
   // 7. Jornada de G3-G6 (D186): del registro de descargas de la rutina A (jornadas_hojas.csv en la carpeta de Drive) y, si el
   //    partido ya estaba, de data/jornadas_grupos_ajenos_<temporada>.json (aquí, uno temporal).

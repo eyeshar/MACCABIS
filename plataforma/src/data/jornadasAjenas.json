@@ -667,6 +667,46 @@
       "comprobado": true
     },
     {
+      "grupo": "G5",
+      "jornada": 7,
+      "local": "PERROS BB",
+      "visitante": "TAURUS",
+      "hoja": "liga_J07_G5_perros-bb_vs_taurus_a4a92c82.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G5",
+      "jornada": 7,
+      "local": "NUSOTROS",
+      "visitante": "TROTAMUNDOS",
+      "hoja": "liga_J07_G5_nusotros_vs_trotamundos_7b29b682.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G5",
+      "jornada": 7,
+      "local": "DEVIL HOOPERS",
+      "visitante": "BARTEAM OSBORNE",
+      "hoja": "liga_J07_G5_devil-hoopers_vs_barteam-osborne_be9ba15c.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G5",
+      "jornada": 7,
+      "local": "LLORONES FUERA",
+      "visitante": "LOS JUGONES",
+      "hoja": "liga_J07_G5_llorones-fuera_vs_los-jugones_99f0a544.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G5",
+      "jornada": 7,
+      "local": "ESTUDIABANTES",
+      "visitante": "ACCIÓN MUTANTE",
+      "hoja": "liga_J07_G5_estudiabantes_vs_accion-mutante_38917d88.xlsx",
+      "comprobado": true
+    },
+    {
       "grupo": "G6",
       "jornada": 1,
       "local": "TRIFASIC BLUNTERS",
@@ -905,6 +945,46 @@
       "visitante": "MAFIA DEL ALCOHOL",
       "hoja": "liga_J06_G6_uturbu_vs_mafia-del-alcohol_a54c1ff9.xlsx",
       "comprobado": true
+    },
+    {
+      "grupo": "G6",
+      "jornada": 7,
+      "local": "TRIFASIC BLUNTERS",
+      "visitante": "CB MADRID",
+      "hoja": "liga_J07_G6_trifasic-blunters_vs_cb-madrid_af81d38b.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G6",
+      "jornada": 7,
+      "local": "PER C.B.",
+      "visitante": "UTURBU",
+      "hoja": "liga_J07_G6_per-c-b_vs_uturbu_5c3657eb.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G6",
+      "jornada": 7,
+      "local": "MAFIA DEL ALCOHOL",
+      "visitante": "CACIQUES",
+      "hoja": "liga_J07_G6_mafia-del-alcohol_vs_caciques_fa349917.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G6",
+      "jornada": 7,
+      "local": "FAKIN PANZAS",
+      "visitante": "CLUB AGUIRRE",
+      "hoja": "liga_J07_G6_fakin-panzas_vs_club-aguirre_7d804021.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G6",
+      "jornada": 7,
+      "local": "ROMA BASKET",
+      "visitante": "TOTEM BLUE",
+      "hoja": "liga_J07_G6_roma-basket_vs_totem-blue_c5364414.xlsx",
+      "comprobado": true
     }
   ],
   "jornadas": [
@@ -1027,6 +1107,12 @@
       "huecos": []
     },
     {
+      "grupo": "G5",
+      "jornada": 7,
+      "descansa": "CHIQUI Y DESGUACES",
+      "huecos": []
+    },
+    {
       "grupo": "G6",
       "jornada": 1,
       "descansa": "CACIQUES",
@@ -1060,6 +1146,12 @@
       "grupo": "G6",
       "jornada": 6,
       "descansa": "ROMA BASKET",
+      "huecos": []
+    },
+    {
+      "grupo": "G6",
+      "jornada": 7,
+      "descansa": "DRINK TEAM",
       "huecos": []
     }
   ]

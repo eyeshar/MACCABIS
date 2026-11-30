@@ -231,6 +231,29 @@ const escribe = (dir, nombre, bytes) => { fs.mkdirSync(dir, { recursive: true })
   ok(leidos.errores.length === 0 && leidos.entradas.length === 2 && leidos.entradas[1].pl === 20 && leidos.entradas[1].fecha === '2026-10-17', '8h. liga.js y db:liga leen el fichero (fecha en ISO)');
   delete process.env.MACCABIS_SIN_HOJA;
 
+  // 9. Incomparecencia del registro con la hoja que la FBM genera igualmente (G4 J7, 30/11/2026, D206): el bloque del que no
+  //    se presentó, vacío. La hoja se aparta con aviso (no se copia) y vale la línea del registro; con jugadores en los dos
+  //    bloques, duda. Sin registro, la hoja vacía sigue su camino de siempre (no cambia nada).
+  const vacia = (local, visitante) => {
+    const wb = X.read(hoja(local, visitante, 20, 0, '26/27'), { type: 'buffer' });
+    const sh = wb.Sheets[wb.SheetNames[0]], filas = X.utils.sheet_to_json(sh, { header: 1, defval: '' });
+    const i = filas.findIndex((f, k) => k > 8 && f[1] === 'JUGADOR DE PRUEBA' && filas.slice(0, k).some(x => x[0] === visitante));
+    filas.splice(i, 1);
+    const nuevo = X.utils.book_new(); X.utils.book_append_sheet(nuevo, X.utils.aoa_to_sheet(filas), 'Estadísticas-');
+    return X.write(nuevo, { type: 'buffer', bookType: 'xlsx' });
+  };
+  const d13 = tmp('drive-incomp');
+  escribe(d13, 'estadisticaPartido_30112026 (5).xlsx', vacia('EQUIPO TRES', 'EQUIPO UNO'));
+  fs.writeFileSync(path.join(d13, ja.MANIFIESTO), CAB2 + ';G5;8;EQUIPO TRES;EQUIPO UNO;20-0;29/11/2026;15:15;incomparecencia\n');
+  r = await recoger({ temporada: '2026-27', desde: d13, recursivo: [d13], base: tmp('base17'), sinAsistencia: true, estricto: true, log: () => {} });
+  ok(!r.plan.some(p => p.destino === 'liga') && r.plan.filter(p => p.destino === 'sin_hoja').length === 1 && r.plan.find(p => p.destino === 'sin_hoja').sinHoja.no_presentado === 'EQUIPO UNO'
+    && r.avisos.some(a => /incomparecencia de EQUIPO UNO.*no se carga la hoja/.test(a)), '9. incomparecencia del registro + hoja con un bloque vacío: la hoja se aparta con aviso y vale el registro');
+  const d14 = tmp('drive-incomp-llena');
+  escribe(d14, 'estadisticaPartido_30112026 (6).xlsx', hoja('EQUIPO TRES', 'EQUIPO UNO', 50, 40, '26/27'));
+  fs.writeFileSync(path.join(d14, ja.MANIFIESTO), CAB2 + ';G5;8;EQUIPO TRES;EQUIPO UNO;20-0;29/11/2026;15:15;incomparecencia\n');
+  r = await recoger({ temporada: '2026-27', desde: d14, recursivo: [d14], base: tmp('base18'), sinAsistencia: true, estricto: true, log: () => {} }).catch(e => e);
+  ok(r instanceof Error && /trae jugadores de los dos equipos/.test(r.message), '9b. incomparecencia del registro pero la hoja trae jugadores de los dos: duda');
+
   delete process.env.MACCABIS_JORNADAS_AJENAS;
   delete process.env.MACCABIS_GRUPOS_FASE;
   console.log(fallos ? `\n${fallos} FALLO(S)` : '\nTodo bien.');

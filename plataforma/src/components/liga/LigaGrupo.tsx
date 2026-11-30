@@ -45,6 +45,8 @@ export default function LigaGrupoPanel({ grupos, generado, colores, contra, grup
   const js = G.jornadas_cargadas;
   const jActual = jornada != null && js.includes(jornada) ? jornada : js[js.length - 1];
   const hayPend = G.clasificacion.some((x) => x.pts == null);
+  // D208: la columna «Sanc» (puntos que resta la oficial por sancion) solo sale si algun equipo del grupo tiene sancion.
+  const haySanc = G.clasificacion.some((x) => x.sanc);
   const eqs = Object.values(G.equipos).sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   const e = (equipo && eqs.find((x) => x.nombre === equipo)) || eqs.find((x) => x.nuestro) || eqs[0];
   const rs = G.resultados.filter((r) => r.jornada === jActual);
@@ -83,7 +85,8 @@ export default function LigaGrupoPanel({ grupos, generado, colores, contra, grup
           <thead>
             <tr>
               <th scope="col">#</th><th scope="col">Equipo</th><th scope="col" className="e-c">PJ</th><th scope="col" className="e-c">G</th><th scope="col" className="e-c">P</th>
-              <th scope="col" className="e-c e-oculta-sm">PF</th><th scope="col" className="e-c e-oculta-sm">PC</th><th scope="col" className="e-c">Dif</th><th scope="col" className="e-c">Pts</th>
+              <th scope="col" className="e-c e-oculta-sm">PF</th><th scope="col" className="e-c e-oculta-sm">PC</th><th scope="col" className="e-c">Dif</th>
+              {haySanc && <th scope="col" className="e-c" title="Puntos restados por sanción (clasificación oficial)">Sanc</th>}<th scope="col" className="e-c">Pts</th>
             </tr>
           </thead>
           <tbody>
@@ -97,12 +100,14 @@ export default function LigaGrupoPanel({ grupos, generado, colores, contra, grup
                 </td>
                 <td className="e-c e-mono">{x.pj}</td><td className="e-c e-mono">{x.g}</td><td className="e-c e-mono">{x.p}</td>
                 <td className="e-c e-mono e-oculta-sm">{x.pf}</td><td className="e-c e-mono e-oculta-sm">{x.pc}</td><td className="e-c e-mono">{sig(x.dif)}</td>
+                {haySanc && <td className="e-c e-mono" data-testid="liga-sanc">{x.sanc ? `−${x.sanc}` : ""}</td>}
                 <td className="e-c e-mono e-pts">{x.pts == null ? <span className="e-pendiente">pendiente de la oficial</span> : x.pts}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </CajaTabla>
+      {haySanc && <Nota>Sanc: puntos que la clasificación oficial resta por sanción; ya están descontados en Pts.</Nota>}
       {(hayPend || G.orden_provisional) && <Nota>Orden provisional: hay equipos con incomparecencias pendientes de la clasificación oficial.</Nota>}
 
       <SecH titulo="Resultados" tag="por jornada" />

@@ -81,8 +81,9 @@ try {
   const mismo = (h, p) => p.grupo === h.grupo && [par(h.grupo, h.local, h.visitante), par(h.grupo, h.visitante, h.local)].includes(par(p.grupo, p.local, p.visitante));
   const conHoja = huecos.filter((h) => ajenosBase.some((p) => mismo(h, p) && (p.hoja != null || p.jornada !== h.jornada)));
   const sinHojaSinHueco = ajenosBase.filter((p) => p.hoja == null && !huecos.some((h) => mismo(h, p) && h.jornada === p.jornada));
-  ok(huecos.length === 2 && huecos.every((h) => h.grupo === 'G5') && conHoja.length === 0 && sinHojaSinHueco.length === 0,
-    `los ${huecos.length} huecos de G5 (sin hoja o incomparecencia) no tienen hoja; ${SIN_HOJA.length} cargados con su resultado oficial, cada uno en su hueco (${huecos.map((h) => `J${h.jornada} ${h.motivo}`).join(', ')})`,
+  // Propiedades, no recuentos (D201): el 30/11/2026 se sumaron huecos de G3 y G4 a los de G5.
+  ok(huecos.length > 0 && huecos.every((h) => !['G1', 'G2'].includes(h.grupo)) && conHoja.length === 0 && sinHojaSinHueco.length === 0,
+    `los ${huecos.length} huecos de G3-G6 (sin hoja o incomparecencia) no tienen hoja; ${SIN_HOJA.length} cargados con su resultado oficial, cada uno en su hueco (${huecos.map((h) => `J${h.jornada} ${h.motivo}`).join(', ')})`,
     [...conHoja, ...sinHojaSinHueco].map((h) => `J${h.jornada} ${h.local}-${h.visitante}`).join('; '));
   ok(c.j === esperadoJug, `${esperadoJug} filas de jugador cargadas`, String(c.j));
   await cargarLiga(sql, liga, '2026-27', { log: () => {} });
@@ -112,6 +113,14 @@ try {
   console.log('\n== Tabla "Todos los jugadores": coherencia con la clasificacion');
   const jug = await sql`select grupo, equipo, nombre, dorsal, pj, segundos, pts, p2a, p3a, tla, tli, faltas from public.v_liga_jugadores where temporada = '2026-27'`;
   const clas = await sql`select grupo, equipo, pf, pj from public.liga_clasificacion where temporada = '2026-27'`;
+  // D208: la columna sanc trae la suma de liga.sanciones de cada grupo (en positivo); sin sanciones, 0 en todas.
+  {
+    const cfgSanc = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'scripts', 'estadisticas', 'temporadas.json'), 'utf8'))['2026-27'].liga.sanciones ?? [];
+    const conClas = new Set(clas.map((c) => c.grupo));
+    const esperado = cfgSanc.filter((s) => conClas.has(s.grupo)).reduce((n, s) => n - s.puntos, 0);
+    const [{ n: cargado }] = await sql`select coalesce(sum(sanc), 0)::int n from public.liga_clasificacion where temporada = '2026-27'`;
+    ok(cargado === esperado, `liga_clasificacion.sanc = la suma de liga.sanciones de los grupos cargados (D208): ${cargado}`);
+  }
   const filas = filasTabla(jug, new Map(clas.map((c) => [`${c.grupo}|${c.equipo}`, c.pj])));
   const dobles = filas.filter((f) => f.dobla);
   ok(dobles.length > 0, `hay dobladores (${dobles.length}) y salen en una sola fila con equipo "MdA + MdL"`);

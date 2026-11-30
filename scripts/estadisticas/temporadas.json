@@ -89,6 +89,17 @@
      "autorizado_por": "Iván, 29/11/2026"
     }
    ],
+   "_nota_sanciones": "D208: puntos que la clasificación oficial resta a un equipo (su columna «Sanc»), uno por línea: {grupo, equipo, jornada (opcional), puntos (negativo), motivo, fuente}. Se restan en la clasificación calculada y la web los enseña aparte. Un grupo o equipo que no existe para la publicación. Cómo apuntar una: RUTINAS/A_ACTAS.md.",
+   "sanciones": [
+    {
+     "grupo": "G4",
+     "equipo": "PANATHIMANKOS B",
+     "jornada": 7,
+     "puntos": -2,
+     "motivo": "incomparecencia contra The Molochofff Cocktail",
+     "fuente": "clasificación oficial deportesweb, J7, Sanc=2, consultada por Claude el 30/11/2026"
+    }
+   ],
    "_nota_aplazados": "Partidos de G1/G2 que la app lista «No comenzado» con fecha futura o sin fecha ({grupo, jornada, local, visitante, fecha: 'aaaa-mm-dd' o null, nota}). Mientras no tengan hoja y su fecha no haya pasado salen como «aplazado»: no cuentan como «faltan hojas» ni como descanso. Su hoja, cuando llegue, va a su jornada, no a la última jugada.",
    "aplazados": [
     {

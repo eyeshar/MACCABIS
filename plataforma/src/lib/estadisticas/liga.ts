@@ -11,7 +11,9 @@ import { partidosCalendario, type FuenteCalendario } from "@/lib/publico";
 // Fuente: data/liga_2026-27.json (npm run jornada) y data/rivales_2026-27_web.json (npm run build:rivales).
 
 export type Grupo = "G1" | "G2";
-export type FilaClasificacion = { pos: number; id: string; equipo: string; nuestro: boolean; pj: number; g: number; p: number; pf: number; pc: number; dif: number; pts: number | null; incomparecencias?: number };
+export type FilaClasificacion = { pos: number; id: string; equipo: string; nuestro: boolean; pj: number; g: number; p: number; pf: number; pc: number; dif: number; pts: number | null; incomparecencias?: number;
+  /** Puntos que resta la oficial por sancion (D208, columna «Sanc»), en positivo; sin sancion no va. */
+  sanc?: number };
 /** Totales de un equipo en un partido (fila TOTALES de la hoja; en 2P y 3P la hoja solo registra los acertados). */
 export type EstEquipo = { pts: number; t2: number; t3: number; tl: number; tl_int: number; faltas: number };
 export type ResultadoLiga = {

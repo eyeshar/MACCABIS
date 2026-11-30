@@ -52,7 +52,9 @@ function clasificar(grupo) {
 const liga = {
   privado,
   publico: { grupos: { G1: { clasificacion: clasificar('G1') }, G2: { clasificacion: clasificar('G2') } } },
-  ajenos: { G3: { nombre: 'DOM MAÑ G3', clasificacion: clasificar('G3') }, G4: { nombre: 'DOM TAR', clasificacion: clasificar('G4') } },
+  // D208: una sanción inventada (2 puntos) en el G4; el G3 sin ninguna.
+  ajenos: { G3: { nombre: 'DOM MAÑ G3', clasificacion: clasificar('G3') },
+    G4: { nombre: 'DOM TAR', clasificacion: clasificar('G4').map((x) => (x.equipo === 'Sint Ajeno Cuatro C' ? { ...x, pts: x.pts - 2, sanc: 2 } : x)) } },
   calendario: [],
 };
 const nombresDe = (grupos) => privado.filter((p) => grupos.includes(p.grupo)).flatMap((p) => p.equipos.flatMap((e) => e.jugadores.map((j) => j.nombre)));
@@ -315,6 +317,9 @@ try {
   ok(['Sint Ajeno Cuatro A', 'Sint Ajeno Cuatro B', 'Sint Ajeno Cuatro C'].every((x) => clasG4.includes(x)) && fugas(clasG4, ['G3'], ['G4']).length === 0 && !/Sint Rival/.test(clasG4),
     'G4: su clasificación calculada (de Supabase, con sesión), sin equipos de otro grupo', clasG4);
   ok((await p.getByTestId('liga-clasificacion').locator('a').first().getAttribute('href')).startsWith('/liga/scouting?e=Sint'), 'G4: cada equipo enlaza a su Scouting');
+  const filaC = p.getByTestId('liga-clasificacion').locator('tr', { hasText: 'Sint Ajeno Cuatro C' });
+  ok(/\bSanc\b/i.test(await p.getByTestId('liga-clasificacion').locator('thead').innerText()) && (await filaC.getByTestId('liga-sanc').innerText()).trim() === '−2',
+    'G4 (D208): columna «Sanc» con la sanción del equipo (−2)', await p.getByTestId('liga-clasificacion').innerText());
   await p.locator('.e-jornadas button', { hasText: 'J2' }).click();
   const res = p.getByTestId('liga-resultados');
   ok((await res.locator('[data-hueco="sin_hoja"]').count()) === 1 && (await res.locator('[data-hueco="sin_hoja"] a.e-m-enlace').count()) === 0 && /sin hoja/.test(await res.locator('[data-hueco="sin_hoja"]').innerText()),
@@ -325,6 +330,7 @@ try {
   await p.waitForURL(/\/liga\?g=G3$/);
   ok(await hasta(async () => (await p.getByTestId('liga-clasificacion').innerText()).includes('Sint Ajeno Tres A')) && (await selGrupo().locator('button[aria-pressed="true"]').textContent())?.trim() === 'G3'
     && !(await p.getByTestId('liga-clasificacion').innerText()).includes('Sint Ajeno Cuatro'), 'de G4 a G3: la clasificación del G3, sin nada del G4');
+  ok((await p.getByTestId('liga-sanc').count()) === 0 && !/\bSanc\b/i.test(await p.getByTestId('liga-clasificacion').locator('thead').innerText()), 'G3 (D208): sin sanciones, sin columna «Sanc»');
   await selGrupo().getByRole('button', { name: 'G1 · MdA', exact: true }).click();
   await p.waitForURL((u) => u.pathname === '/liga' && !u.search);
   await hasta(async () => !(await p.getByTestId('liga-clasificacion').innerText()).includes('Sint Ajeno'));

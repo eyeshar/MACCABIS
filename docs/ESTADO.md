@@ -2,6 +2,16 @@
 
 > Foto de qué está hecho HOY. Se actualiza en cada sesión.
 
+## Jornada 7 con actas, G3 y la incomparecencia de G4 (30/11/2026; D206, D207) — PR #107 y #108 MERGEADOS (Actions en verde); publicada por la rutina A (`33413c2`)
+
+- **Por qué paró la rutina A a las 13:00:** la hoja de Craps (D205 estaba solo en el PR #107, sin mergear) y la hoja de la FBM de **G4 J7 Panathimankos B – The Molochofff Cocktail**, que es una incomparecencia (app Afición FBM) y la FBM la genera con el bloque de Panathimankos B vacío y 0-0. A las 9:45 había parado por faltar las actas (normal).
+- **#107 mergeado** (`c41198a`) con Actions en verde. **#108** (`894a194`, Actions en verde): una incomparecencia apuntada en `jornadas_hojas.csv` manda sobre esa hoja vacía, que se aparta con aviso (D206; `test:hojas-ajenas` 9 y 9b). **D207:** una excepción de datos así se mergea en `main` el mismo día.
+- **`jornadas_hojas.csv`** (Drive; copia previa en el scratchpad de la sesión): la incomparecencia de G4 J7 (sin `pts_no_presentado`: sale de la clasificación oficial, D74) y las **9 hojas de G3** que quedan demostradas: J6 Estrella Negra–Guerreros Master, Superlosers–Mo Es Mo, SPV–Panathimankos A, Beberly-Tronas–Los Ángeles de Juanas; J7 Sainz de Vicuña–SPV, Panathimankos A–Superlosers, Mo Es Mo–Beberly-Tronas, Los Ángeles de Juanas–Café Hnos. Velasco Settas, Guindillas–Estrella Negra (descansa Guerreros Master). Todas sin `archivo` (casan por equipos con cualquier copia).
+- **Publicada desde `Maccabis-rutina-a`** (en seco y luego de verdad, D114): «Jornada 7 publicada: MdA 68–28 Wild Boys · MdL 55–64 Castañazo». Actas **392931** (MdA, 68 = 68) y **393061** (MdL, 55 = 55) enlazadas: **sin «pend. acta»**, hora y pista del acta (MORATALAZ P2). `db:liga` (207 partidos, 3388 filas), `db:asistencia`, `verificar_jornada` base y una petición a `/liga` (D179): todo OK.
+- **Base (solo lectura):** G4 J7, 5 partidos; la incomparecencia, sin líneas de jugador. G3 J6, 4 partidos; G3 J7, 5. MdFantasy: el 29/11 se puntuó el domingo a las 18:30, sin nombres sin casar; ya no queda pendiente.
+- **Falta en G3 J6 un partido** (no es solo un descanso: con 11 equipos van 5 partidos y hay 4 hojas). Sin hoja quedan Guindillas, Café Hnos. Velasco Settas y Sainz de Vicuña; Guindillas–Sainz ya se jugó (J2), así que es **Guindillas – Café Hnos.** (descansa Sainz) **o Café Hnos. – Sainz de Vicuña** (descansa Guindillas). Los datos no lo deciden: hay que mirarlo en la app y bajar la hoja (o apuntarlo como sin hoja / incomparecencia).
+- **Avisos que no paran** (grupos ajenos, solo aviso): sumas de faltas en hojas de G3 (J6 y J7) y G5, como las de antes.
+
 ## Jornada 7 (29/11/2026), cargada el mismo domingo, pend. acta (D205) — `datos/jornada-7`
 
 - **Hojas:** Google Drive para escritorio no estaba arrancado (sin unidad `I:`). Arrancado con `launch.bat`; en segundos montó `I:\Mi unidad\Descargas aficion fbm` con las 26 hojas `estadisticaPartido_29112026*`. Están las dos nuestras: **MdA vs Wild Boys** (G1) y **MdL vs Castañazo** (G2).
@@ -14,7 +24,7 @@
 - **Producción:** `db:liga` (193 partidos, 3194 filas de jugador) y `db:asistencia` con `--confirmar` del real; `verificar_jornada.mjs base` en verde (los 10 partidos de G1/G2 de la J7 con su marcador y sus filas).
 - **Comprobado con SQL de solo lectura:** en `liga_partidos`, MdA 68–28 Wild Boys con 17 líneas en `liga_estadisticas_jugador` y MdL 55–64 Castañazo con 18; la suma de puntos de las líneas da el marcador de cada equipo. `fantasy_pendientes()` devuelve **2026-11-29** (la tarea de MdFantasy la puntuará; aún no estaba en `fantasy_jornadas`). Es la primera jornada que puntúa para los mánagers.
 - **Pruebas en local** (norma 15.5: `--lista` elegía 14): `test:hojas-ajenas` (con los casos nuevos 6c/6d), `test:regresion`, `test:liga`, `test:privacidad`, `check:historia`, `check:copias`, `check:personas`, `check:datos`, `test:datos`, `test:duplicados`, `test:rutina-a`, `pruebas:liga` y `pruebas:privacidad`, en verde. Lo demás, en Actions.
-- **Pendiente:** las actas de la J7 (el lunes); la rutina A las enlaza y quita el «pend. acta». Sin navegador contra producción (D179).
+- **Pendiente (cerrado el 30/11, entrada de arriba):** las actas de la J7, enlazadas por la rutina A. Sin navegador contra producción (D179).
 
 ## Resumen del bloque del 24 al 26/11/2026 (PR #95 a #105): qué cambió para el jugador
 

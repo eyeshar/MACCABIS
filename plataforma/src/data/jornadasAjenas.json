@@ -1125,8 +1125,16 @@
     {
       "grupo": "G3",
       "jornada": 6,
-      "descansa": null,
-      "huecos": []
+      "descansa": "SAINZ DE VICUÑA",
+      "huecos": [
+        {
+          "local": "CAFÉ HNOS. VELASCO SETTAS",
+          "visitante": "GUINDILLAS",
+          "motivo": "incomparecencia",
+          "nota": "incomparecencia de CAFÉ HNOS. VELASCO SETTAS: no genera hoja (D29)",
+          "comprobado": true
+        }
+      ]
     },
     {
       "grupo": "G3",

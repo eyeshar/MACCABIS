@@ -49,8 +49,8 @@ export async function cargarLiga(sql, liga, temporada, { log = console.log } = {
     }
     for (const [grupo, g] of [...Object.entries(publico.grupos), ...Object.entries(ajenos)]) {
       for (const x of g.clasificacion) {
-        await tx`insert into public.liga_clasificacion (temporada, grupo, pos, equipo, nuestro, pj, g, p, pf, pc, pts, pts_fuente)
-                 values (${temporada}, ${grupo}, ${x.pos}, ${x.equipo}, ${x.nuestro}, ${x.pj}, ${x.g}, ${x.p}, ${x.pf}, ${x.pc}, ${x.pts}, ${x.pts_fuente ?? null})`;
+        await tx`insert into public.liga_clasificacion (temporada, grupo, pos, equipo, nuestro, pj, g, p, pf, pc, pts, pts_fuente, sanc)
+                 values (${temporada}, ${grupo}, ${x.pos}, ${x.equipo}, ${x.nuestro}, ${x.pj}, ${x.g}, ${x.p}, ${x.pf}, ${x.pc}, ${x.pts}, ${x.pts_fuente ?? null}, ${x.sanc ?? 0})`;
         filasClasificacion++;
       }
     }

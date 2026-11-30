@@ -1130,8 +1130,8 @@
         {
           "local": "CAFÉ HNOS. VELASCO SETTAS",
           "visitante": "GUINDILLAS",
-          "motivo": "incomparecencia",
-          "nota": "incomparecencia de CAFÉ HNOS. VELASCO SETTAS: no genera hoja (D29)",
+          "motivo": "sin_hoja",
+          "nota": "resultado oficial en la app, sin hoja de estadística; la oficial lo cuenta como derrota normal, no como incomparecencia (comprobado el 30/11/2026)",
           "comprobado": true
         }
       ]

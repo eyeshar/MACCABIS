@@ -2,13 +2,22 @@
 
 > Foto de qué está hecho HOY. Se actualiza en cada sesión.
 
-## G3 J6 completa: incomparecencia de Café Hnos. Velasco Settas (30/11/2026; D206, D74) — publicada por la rutina A (`d15653d`)
+## Sanciones (D208) y G3 J6 como derrota normal, contrastado con la oficial de la J7 (30/11/2026) — `feat/sanciones-liga`
 
-- **El partido que faltaba** (Iván, 30/11, comprobado en la app Afición FBM): **G3 J6, domingo 22/11/2026, 14:00, Café Hnos. Velasco Settas – Guindillas**, incomparecencia de Café Hnos. (su bloque sale vacío en la app). **Descansó Sainz de Vicuña.** No hay hoja bajada ni hace falta; si algún día se baja, D206 la aparta con aviso.
-- **`jornadas_hojas.csv`** (Drive; copia previa en el scratchpad de la sesión): una línea sin `archivo`, con el marcador oficial y `motivo` incomparecencia, como la de G4 J7. `npm run jornada` la copió a `fuentes_fbm/2026-27/resultados_sin_hoja.csv` con `pts_no_presentado` vacío («pendiente de la oficial», D74).
+- **Clasificación oficial** (deportesweb, J7, consultada por Claude el 30/11): corrige lo apuntado esta mañana en dos partidos.
+  - **G4 J7, Panathimankos B – The Molochofff Cocktail:** la oficial lo cuenta como incomparecencia (I=1), con 0 puntos de ese partido y **Sanc=2**. `pts_no_presentado` = 0 en `resultados_sin_hoja.csv` y la sanción en el cauce nuevo (D208).
+  - **G3 J6, Café Hnos. Velasco Settas – Guindillas (22/11, 14:00; descansó Sainz de Vicuña):** la oficial **no** lo cuenta como incomparecencia (I=0, Sanc=0): derrota normal. Pasa a **«sin hoja»** con su marcador en `jornadas_hojas.csv`, en `resultados_sin_hoja.csv` y en el hueco de `data/jornadas_grupos_ajenos_2026-27.json`. Sin líneas de jugador ni sanción. El 0-20 de la app y el descanso de Sainz de Vicuña los comprobó **Claude en la app Afición FBM el 30/11** (no Iván, como decía la entrada anterior).
+  - Copias previas de `jornadas_hojas.csv` y de los dos `resultados_sin_hoja.csv`, en el scratchpad de la sesión.
+- **D208, `liga.sanciones`** en `temporadas.json` ({grupo, equipo, jornada opcional, puntos negativos, motivo, fuente}): `clasificar` la resta y la guarda aparte; un equipo o grupo que no existe para con error. Columna `sanc` en `liga_clasificacion` (migración `20261130100000_liga_sanciones`, solo añade la columna) y columna «Sanc» en `/liga` cuando el grupo tiene alguna sanción. Cómo apuntar una nueva: `RUTINAS/A_ACTAS.md`.
+- **Contraste con la oficial:** la clasificación calculada de **G3 y G4 coincide en puntos y posición en los 11 equipos** de cada grupo (sin cifras aquí: son grupos ajenos, D184/D186).
+- **Pruebas en local** (norma 15.5: `--lista` elegía 27): `test:liga` (bloque 8 nuevo, sanciones), `test:hojas-ajenas`, `test:privacidad`, `test:regresion`, `test:rutina-a`, `check:datos`, `typecheck`, `pruebas:liga` (más la columna `sanc`), `pruebas:grupos-ajenos` (columna «Sanc» en G4 y no en G3) y `pruebas:privacidad`, en verde. Lo demás, en Actions.
+  - **Arreglado en `pruebas:liga`:** contaba exactamente 2 huecos, todos de G5, y fallaba también en `main` desde que hoy entraron los de G3 y G4. Ahora comprueba propiedades (D201).
+
+## G3 J6 completa (30/11/2026; D206) — publicada por la rutina A (`d15653d`). Corregida en la entrada de arriba: es «sin hoja», no incomparecencia
+
+- **El partido que faltaba:** G3 J6, domingo 22/11/2026, 14:00, Café Hnos. Velasco Settas – Guindillas, con el bloque de Café vacío en la app. **Descansó Sainz de Vicuña.** Lo comprobó Claude en la app el 30/11. No hay hoja bajada ni hace falta; si algún día se baja, D206 la aparta con aviso.
 - **Publicada desde `Maccabis-rutina-a`** (en seco y luego de verdad, D114): «Liga actualizada (1 fichero nuevo, sin partidos nuestros nuevos)». `db:liga`, `db:asistencia`, `verificar_jornada` base y una petición a `/liga` (D179): todo OK.
-- **Base (solo lectura):** **G3 J6 con 5 partidos**; la incomparecencia, fecha 22/11, sin hoja y sin líneas de jugador.
-- **Queda:** `pts_no_presentado` de Café Hnos. (G3 J6) y de Panathimankos B (G4 J7), cuando la clasificación oficial lo diga.
+- **Base (solo lectura):** **G3 J6 con 5 partidos**; el de Café, con fecha 22/11, sin hoja y sin líneas de jugador.
 
 ## Jornada 7 con actas, G3 y la incomparecencia de G4 (30/11/2026; D206, D207) — PR #107 y #108 MERGEADOS (Actions en verde); publicada por la rutina A (`33413c2`)
 

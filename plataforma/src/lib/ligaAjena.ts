@@ -25,6 +25,7 @@ export async function cargarGrupoAjeno(supabase: SupabaseClient, grupo: string, 
   const nombreDe = (n: string) => clas.find((c) => claveEquipo(c.equipo) === claveEquipo(n))?.equipo ?? n;
   const clasificacion: FilaClasificacion[] = clas.map((c) => ({
     pos: c.pos, id: id(c.equipo), equipo: c.equipo, nuestro: false, pj: c.pj, g: c.g, p: c.p, pf: c.pf, pc: c.pc, dif: c.pf - c.pc, pts: c.pts,
+    ...(c.sanc ? { sanc: c.sanc } : {}),
   }));
   const conJornada = partidos.filter((p) => p.jornada != null);
   const huecosDe = (j: number | null) => AJENAS.jornadas.find((x) => x.grupo === grupo && x.jornada === j)?.huecos ?? [];

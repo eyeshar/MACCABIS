@@ -2260,3 +2260,15 @@ En esta máquina, el 25/11: las tres sesiones (14, 20 y 21/11), con la del 20/11
 **Decisión:** cualquier cambio que haga falta para que una jornada pase (una excepción de datos como D205, un cauce nuevo como D206, una línea de configuración) se mergea en `main` **el mismo día** en que se carga a mano, con Actions en verde. Si no se llega, se dice a Iván ese mismo día.
 **Por qué:** la rutina A publica desde su copia dedicada (`Maccabis-rutina-a`, siempre `main`, D114) y vuelve a pasar todas las hojas de la temporada. Lo que esté solo en una rama no existe para ella. El 30/11 paró a las 13:00 en la hoja de Craps, que D205 ya resolvía en el PR #107, sin mergear desde el domingo.
 **Cómo se aplica:** al cargar una jornada a mano con un cambio de código o configuración: PR, `npm run ci:estado` y merge en cuanto esté en verde, antes del siguiente disparo de la rutina A (lunes y jueves, 9:45 y 13:00).
+
+## D208 — Sanciones de la clasificación oficial: `liga.sanciones` y columna «Sanc» (Iván, 30/11/2026; Code, `feat/sanciones-liga`)
+**Caso:** G4 (DOM TAR) J7, 29/11/2026: Panathimankos B no se presentó contra The Molochofff Cocktail. La clasificación oficial (deportesweb, J7) le cuenta la incomparecencia (I=1) con 0 puntos de ese partido y además **Sanc=2** (resta 2 puntos). No había cauce para una sanción: `pts_no_presentado` son los puntos de un partido y `puntos_oficiales` congela el total del equipo.
+**Decisión:** `liga.sanciones` en `scripts/estadisticas/temporadas.json`, una entrada por sanción: {grupo, equipo, jornada (opcional: una sanción puede no venir de un partido), puntos (entero negativo), motivo, fuente}.
+- `clasificar` (`liga.js`) resta la suma de las sanciones de cada equipo y la guarda aparte (`sanc`, en positivo, como la columna «Sanc» de la oficial). Con el total oficial (`puntos_oficiales`) no se resta otra vez: ya la trae.
+- Un grupo o un equipo que no existe, unos puntos que no son un entero negativo, o sin motivo o fuente: **error** (para la publicación); nunca se ignora.
+- Columna nueva `sanc` en `liga_clasificacion` (migración `20261130100000_liga_sanciones`, solo añade la columna; nulo = 0, para los volcados D111 anteriores). `db:liga` la carga.
+- La web (`/liga`, G1–G6) enseña una columna «Sanc» y una nota solo en los grupos con alguna sanción.
+- Panathimankos B: `pts_no_presentado` = 0 y la sanción de −2 en `liga.sanciones`.
+**Además, G3 J6 (Café Hnos. Velasco Settas – Guindillas, 22/11/2026):** la app lo da como no presentado, con el bloque de Café vacío, pero la oficial **no** lo cuenta como incomparecencia (I=0, Sanc=0: derrota normal de 1 punto). Se apunta como **«sin hoja»** con su marcador, no como incomparecencia. Regla: manda la columna I de la oficial, no lo que enseñe la app.
+**Pruebas:** `test:liga` bloque 8 (sin sanción, con una, dos del mismo equipo —una sin jornada—, con incomparecencia, con el total oficial, y un equipo o grupo que no existe). Comprobado contra la oficial de la J7: G3 y G4 coinciden en puntos y posición de los 11 equipos.
+**Cómo se apunta una nueva:** `docs/RUTINAS/A_ACTAS.md` (una línea en `liga.sanciones`).

@@ -229,8 +229,31 @@ function comprobarNoRetrocede(nuevo, temporada) {
 
 const cero = () => ({ pj: 0, g: 0, p: 0, pf: 0, pc: 0 });
 
-function clasificar(equipos, juegos, cfgLiga, oficiales) {
-  const t = new Map(equipos.map(e => [e.id, { ...e, ...cero(), pts: 0, np: 0, np_of: 0, ajuste: 0, pts_pendiente: false, pts_fuente: null, casa: cero(), fuera: cero(), serie: [] }]));
+/**
+ * Sanciones de un grupo (liga.sanciones de temporadas.json, D208): [{grupo, equipo, jornada?, puntos, motivo, fuente}], con
+ * puntos negativos (los que resta la oficial, su columna «Sanc»); la jornada es opcional (una sanción puede no venir de un
+ * partido). `grupos`: { G1: { equipos: Map(nombre normalizado -> {id}) }, ... }. Devuelve { porGrupo: { G4: Map(id -> puntos) },
+ * errores }: un grupo o un equipo que no existe, o unos puntos que no son un entero negativo, son error (nunca se ignoran).
+ */
+function sancionesLiga(sanciones, grupos) {
+  const porGrupo = {}, errores = [];
+  for (const s of sanciones || []) {
+    const txt = `liga.sanciones: ${JSON.stringify(s)}`;
+    const g = grupos[s.grupo];
+    if (!g) { errores.push(`${txt}: el grupo «${s.grupo}» no existe.`); continue; }
+    const eq = g.equipos.get(normEquipo(s.equipo || ''));
+    if (!eq) { errores.push(`${txt}: «${s.equipo}» no es un equipo del ${s.grupo}.`); continue; }
+    if (!Number.isInteger(s.puntos) || s.puntos >= 0) { errores.push(`${txt}: puntos tiene que ser un entero negativo (los que resta la oficial).`); continue; }
+    if (s.jornada != null && !(Number.isInteger(s.jornada) && s.jornada >= 1)) { errores.push(`${txt}: la jornada, si va, es un número de jornada.`); continue; }
+    if (!String(s.motivo || '').trim() || !String(s.fuente || '').trim()) { errores.push(`${txt}: faltan el motivo o la fuente.`); continue; }
+    const m = porGrupo[s.grupo] || (porGrupo[s.grupo] = new Map());
+    m.set(eq.id, (m.get(eq.id) || 0) + s.puntos);
+  }
+  return { porGrupo, errores };
+}
+
+function clasificar(equipos, juegos, cfgLiga, oficiales, sanciones = new Map()) {
+  const t = new Map(equipos.map(e => [e.id, { ...e, ...cero(), pts: 0, np: 0, np_of: 0, ajuste: 0, sanc: 0, pts_pendiente: false, pts_fuente: null, casa: cero(), fuera: cero(), serie: [] }]));
   const sumar = (x, gana, pf, pc, donde) => {
     for (const o of [x, x[donde]]) { o.pj++; o[gana ? 'g' : 'p']++; o.pf += pf; o.pc += pc; }
   };
@@ -256,12 +279,16 @@ function clasificar(equipos, juegos, cfgLiga, oficiales) {
   for (const x of t.values()) {
     x.pts = x.g * cfgLiga.puntos_victoria + x.p * cfgLiga.puntos_derrota;   // para ordenar; con incomparecencias, ver abajo
     x.dif = x.pf - x.pc;
+    // Sanciones (D208): se restan y se guardan aparte (la columna «Sanc» de la oficial), en positivo.
+    x.sanc = -(sanciones.get(x.id) || 0);
+    let total = false;
     if (x.np) {
       const of = oficiales && oficiales[x.id];
-      if (of && Number.isFinite(of.pts)) { x.pts = of.pts; x.pts_fuente = 'oficial'; }
+      if (of && Number.isFinite(of.pts)) { x.pts = of.pts; x.pts_fuente = 'oficial'; total = true; }   // el total oficial ya trae la sanción
       else if (x.np_of === x.np) { x.pts += x.ajuste; x.pts_fuente = 'oficial'; }
       else x.pts_pendiente = true;
     }
+    if (!total) x.pts -= x.sanc;
   }
   // Desempate (Bases 2.9): puntos y diferencia en los partidos entre empatados, diferencia general, cociente, puntos a favor.
   const entre = (x, grupo) => {
@@ -406,6 +433,9 @@ function construir(temporada, { hoy = hoyMadrid() } = {}) {
   // En los grupos ajenos (D183) una hoja descuadrada en origen (la FBM) es un aviso: no puede parar la publicación de G1 y G2.
   const v = validarPartidos(partidos, cfgLiga.excepciones_sumas || []);
   errores.push(...v.errores); avisos.push(...v.avisos);
+  // Sanciones de la oficial (D208): un equipo o grupo que no existe para la publicación.
+  const sanc = sancionesLiga(cfgLiga.sanciones, ctx.grupos);
+  errores.push(...sanc.errores);
 
   // Resultados oficiales SIN HOJA de los grupos ajenos (fuentes_fbm/<temporada>/resultados_sin_hoja.csv, fuera de git): un
   // partido con marcador y sin filas por jugador, o una incomparecencia (20-0). Solo van a lo privado (Supabase, con sesión).
@@ -474,10 +504,10 @@ function construir(temporada, { hoy = hoyMadrid() } = {}) {
     }
     juegos.sort((a, b) => a.jornada - b.jornada || a.local.nombre.localeCompare(b.local.nombre, 'es'));
     const equipos = [...g.equipos.values()];
-    const tabla = clasificar(equipos, juegos, cfgLiga, (cfgLiga.puntos_oficiales || {})[g.clave]);
+    const tabla = clasificar(equipos, juegos, cfgLiga, (cfgLiga.puntos_oficiales || {})[g.clave], sanc.porGrupo[g.clave]);
     if (g.ajeno) {
       ajenos[g.clave] = { nombre: g.nombre, clasificacion: tabla.map((x, i) => ({ pos: i + 1, equipo: x.nombre, nuestro: false, pj: x.pj, g: x.g, p: x.p, pf: x.pf, pc: x.pc,
-        pts: x.pts_pendiente ? null : x.pts, ...(x.np ? { pts_fuente: x.pts_fuente || 'pendiente de la oficial' } : {}) })) };
+        pts: x.pts_pendiente ? null : x.pts, ...(x.sanc ? { sanc: x.sanc } : {}), ...(x.np ? { pts_fuente: x.pts_fuente || 'pendiente de la oficial' } : {}) })) };
       continue;
     }
     const jg = jornadasDelGrupo({ clave: g.clave, equipos, juegos, aplazados: (cfgLiga.aplazados || []).filter(a => a.grupo === g.clave), hoy });
@@ -486,7 +516,7 @@ function construir(temporada, { hoy = hoyMadrid() } = {}) {
     publico.grupos[g.clave] = {
       nombre: g.nombre, nuestro: g.nuestro, jornadas_cargadas: jornadas,
       clasificacion: tabla.map((x, i) => ({ pos: i + 1, id: x.id, equipo: x.nombre, nuestro: x.nuestro, pj: x.pj, g: x.g, p: x.p, pf: x.pf, pc: x.pc, dif: x.dif,
-        pts: x.pts_pendiente ? null : x.pts, ...(x.np ? { incomparecencias: x.np, pts_fuente: x.pts_fuente || 'pendiente de la oficial' } : {}) })),
+        pts: x.pts_pendiente ? null : x.pts, ...(x.sanc ? { sanc: x.sanc } : {}), ...(x.np ? { incomparecencias: x.np, pts_fuente: x.pts_fuente || 'pendiente de la oficial' } : {}) })),
       orden_provisional: tabla.some(x => x.pts_pendiente) || undefined,
       // Cada partido con su id (página /liga/<temporada>/partido/<id>, D129) y, si hay hoja, los totales POR EQUIPO.
       resultados: juegos.map(j => {
@@ -508,7 +538,7 @@ function construir(temporada, { hoy = hoyMadrid() } = {}) {
   return { publico, privado, ajenos, errores, avisos, aplazados: aplazadosTexto, fuentes: partidos.length };
 }
 
-module.exports = { construir, jornadasDelGrupo, aplazadoDe, corregirFechasMovidas, validarPartidos, nombresRepetidos, contexto, identificarHoja, jornadaPorFecha, grupoDe, clasificar, idPartido, publicadas, retrocesos, comprobarNoRetrocede };
+module.exports = { construir, jornadasDelGrupo, aplazadoDe, corregirFechasMovidas, validarPartidos, nombresRepetidos, contexto, identificarHoja, jornadaPorFecha, grupoDe, clasificar, sancionesLiga, idPartido, publicadas, retrocesos, comprobarNoRetrocede };
 
 if (require.main === module) {
   const args = process.argv.slice(2);

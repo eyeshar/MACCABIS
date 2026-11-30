@@ -118,5 +118,41 @@ ok(/pendiente de contrastar con la oficial/.test(pub.clasificacion_estado), 'la 
   ok(resultadoSinHoja(base).pts_no_presentado === null, 'pts_no_presentado: vacío = pendiente de la oficial');
   ok(resultadoSinHoja({ ...base, pts_no_presentado: 'x' }).error && resultadoSinHoja({ ...base, marcador: '38-30', motivo: 'sin hoja', pts_no_presentado: '1' }).error, 'pts_no_presentado: no numérico o fuera de una incomparecencia = error');
 }
+// 8. Sanciones (D208, liga.sanciones): se restan y se guardan aparte; dos del mismo equipo se suman; un equipo o un grupo que
+//    no existe es error, nunca se ignora; la jornada es opcional.
+{
+  const { sancionesLiga } = require('./liga');
+  const E = [{ id: 'a', nombre: 'A' }, { id: 'b', nombre: 'B' }];
+  const cfg = { puntos_victoria: 2, puntos_derrota: 1 };
+  const J = [{ jornada: 1, local: E[0], visitante: E[1], pl: 50, pv: 40 }, { jornada: 2, local: E[1], visitante: E[0], pl: 30, pv: 45 }];
+  const grupos = { G9: { equipos: new Map([['A', { id: 'a' }], ['B', { id: 'b' }]]) } };   // clave: el nombre normalizado (normEquipo)
+  const s = (x = {}) => ({ grupo: 'G9', equipo: 'B', jornada: 2, puntos: -2, motivo: 'm', fuente: 'f', ...x });
+  const sin = clasificar(E, J, cfg, undefined).find(x => x.id === 'b');
+  ok(sin.pts === 2 && sin.sanc === 0, 'sin sanción: 2 derrotas = 2 puntos, sanc 0');
+  const una = sancionesLiga([s()], grupos);
+  const b1 = clasificar(E, J, cfg, undefined, una.porGrupo.G9).find(x => x.id === 'b');
+  ok(!una.errores.length && b1.pts === 0 && b1.sanc === 2, 'con una sanción de -2: 0 puntos y sanc 2');
+  const dos = sancionesLiga([s(), s({ jornada: undefined, puntos: -1, motivo: 'otra, sin partido' })], grupos);
+  const b2 = clasificar(E, J, cfg, undefined, dos.porGrupo.G9).find(x => x.id === 'b');
+  ok(!dos.errores.length && b2.pts === -1 && b2.sanc === 3, 'dos sanciones del mismo equipo (una sin jornada) se suman: sanc 3');
+  const a2 = clasificar(E, J, cfg, undefined, dos.porGrupo.G9).find(x => x.id === 'a');
+  ok(a2.pts === 4 && a2.sanc === 0, 'la sanción de un equipo no toca al otro');
+  // Con incomparecencia y pts_no_presentado de la oficial (0) más la sanción: 5 derrotas + 0 − 2 (caso G4 J7 de 2026-27).
+  const Jnp = [{ jornada: 1, local: E[0], visitante: E[1], pl: 20, pv: 0, incomp: true, no_presentado: 'b', pts_np: 0 }, ...J];
+  const b3 = clasificar(E, Jnp, cfg, undefined, una.porGrupo.G9).find(x => x.id === 'b');
+  ok(b3.pts === 2 + 0 - 2 && b3.sanc === 2 && b3.pts_fuente === 'oficial', 'incomparecencia con 0 de la oficial y sanción -2: derrotas + 0 − 2');
+  // Con el total oficial (puntos_oficiales), que ya trae la sanción: no se resta dos veces.
+  const b4 = clasificar(E, Jnp, cfg, { b: { pts: 7 } }, una.porGrupo.G9).find(x => x.id === 'b');
+  ok(b4.pts === 7 && b4.sanc === 2, 'con el total de la oficial (puntos_oficiales) la sanción no se resta otra vez');
+  const mal = sancionesLiga([s({ equipo: 'NO EXISTE' }), s({ grupo: 'G7' }), s({ puntos: 2 }), s({ fuente: '' })], grupos);
+  ok(mal.errores.length === 4 && /NO EXISTE.*no es un equipo del G9/.test(mal.errores[0]) && /grupo «G7» no existe/.test(mal.errores[1])
+    && /entero negativo/.test(mal.errores[2]) && /motivo o la fuente/.test(mal.errores[3]) && !mal.porGrupo.G9,
+    'sanción de un equipo o grupo que no existe, con puntos positivos o sin fuente: error claro, no se aplica');
+  // La de verdad (temporadas.json) casa con su grupo: construir() no da errores (comprobado arriba) y sale en la clasificación.
+  for (const x of (require('./temporadas.json')[T].liga || {}).sanciones || []) {
+    const fila = ((r.ajenos[x.grupo] || r.publico.grupos[x.grupo] || {}).clasificacion || []).find(c => c.sanc);
+    ok(!!fila, `${x.grupo}: la sanción de liga.sanciones sale en la clasificación (columna sanc)`);
+  }
+}
 console.log(fallos ? `\n${fallos} FALLO(S)` : '\nTodo OK');
 process.exit(fallos ? 1 : 0);

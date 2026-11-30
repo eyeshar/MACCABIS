@@ -121,7 +121,29 @@ estadisticaPartido_10112026 (3).xlsx;G5;4;NUSOTROS;TAURUS;;;;
 ;G5;5;EQUIPO C;EQUIPO D;20-0;07/11/2026;19:00;incomparecencia
 ```
 
-  **Una incomparecencia: leer también la clasificación oficial de ese grupo** en la app (los puntos que la FBM le da al que no se presenta dependen de si avisó a tiempo: derrota normal, 1, o sanción; D74) y escribir en `fuentes_fbm/2026-27/resultados_sin_hoja.csv`, columna `pts_no_presentado` de ese partido, los puntos **de ese partido**: total oficial − 2·G − 1·(P − incomparecencias). Si aún no sale, se deja vacía: su casilla dice «pendiente de la oficial» y el orden del grupo es provisional.
+  **Una incomparecencia: leer también la clasificación oficial de ese grupo** en la app (los puntos que la FBM le da al que no se presenta dependen de si avisó a tiempo: derrota normal, 1, o sanción; D74) y escribir en `fuentes_fbm/2026-27/resultados_sin_hoja.csv`, columna `pts_no_presentado` de ese partido, los puntos **de ese partido**: total oficial + Sanc − 2·G − 1·(P − incomparecencias). Si aún no sale, se deja vacía: su casilla dice «pendiente de la oficial» y el orden del grupo es provisional.
+
+  **Ojo: manda la columna I de la oficial, no lo que enseñe la app.** Si la app da el partido como no presentado (20-0, un bloque vacío) pero la oficial **no** lo cuenta como incomparecencia (I no sube y el equipo suma su punto de derrota normal), se apunta como **«sin hoja»** con su marcador, no como incomparecencia (caso G3 J6 de 2026-27, 30/11/2026).
+
+  **Sanciones (D208): si la oficial trae algo en la columna «Sanc»**, se apunta **una línea** en `scripts/estadisticas/temporadas.json`, dentro de `liga` → `sanciones` (la lista ya existe; se añade un bloque más, separado por coma):
+
+  ```json
+  {
+   "grupo": "G4",
+   "equipo": "NOMBRE DEL EQUIPO",
+   "jornada": 7,
+   "puntos": -2,
+   "motivo": "por qué (p. ej. incomparecencia contra Tal)",
+   "fuente": "clasificación oficial deportesweb, J7, Sanc=2, consultada el dd/mm/aaaa"
+  }
+  ```
+
+  - `puntos` va **en negativo**: lo que resta la oficial (Sanc=2 → `-2`).
+  - `jornada` es **opcional**: si la sanción no viene de un partido, se quita esa línea.
+  - El nombre del equipo, como en la hoja o en el calendario (mayúsculas y acentos dan igual). Si el equipo o el grupo no existen, `npm run jornada` **para** con un error que lo dice; no la ignora.
+  - Dos sanciones del mismo equipo son dos bloques: se suman.
+  - Se resta en la clasificación calculada y la web la enseña en una columna «Sanc» (solo en los grupos donde hay alguna). La sanción **no** va en `pts_no_presentado`: ahí van solo los puntos del partido (con una incomparecencia sancionada, normalmente 0).
+  - Es un cambio en git: PR y merge el mismo día (D207), y luego la rutina A lo publica.
 
   `npm run jornada` copia el marcador a `fuentes_fbm/2026-27/resultados_sin_hoja.csv` (**fuera de git**: los marcadores de G3–G6 son privados, D184/D186) y deja en `data/jornadas_grupos_ajenos_2026-27.json` solo el hueco (emparejamiento y motivo, sin marcador). `db:liga` lo carga como partido con marcador y sin filas por jugador: cuenta en la clasificación calculada del grupo (la incomparecencia, como D74: gana el que se presenta, con el 20-0, y los puntos del que no se presenta quedan «pendiente de la oficial») y en Resultados sale con su marcador y «sin hoja» o «incomparecencia de <equipo>». Para (con `--no-interactivo`): una incomparecencia que no sea 20-0, un marcador o una fecha que no se entienden, o un partido que ya tiene hoja.
 

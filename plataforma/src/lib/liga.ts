@@ -21,7 +21,7 @@ export { NUESTROS, bonito, dec, masPeligrosos, minimoPartidos, mmss, porMediaPts
 
 export type FilaClasificacion = {
   grupo: string; pos: number; equipo: string; nuestro: boolean;
-  pj: number; g: number; p: number; pf: number; pc: number; pts: number | null; pts_fuente: string | null;
+  pj: number; g: number; p: number; pf: number; pc: number; pts: number | null; pts_fuente: string | null; sanc: number | null;
 };
 export type PartidoCalendario = {
   equipo: "MDA" | "MDL"; jornada: number; fecha: string | null; hora: string | null; local: boolean | null;
@@ -65,7 +65,7 @@ async function filasHojas(supabase: SupabaseClient, grupos: readonly string[]): 
 
 /** Clasificacion calculada de esos grupos (solo datos por equipo). */
 export async function cargarClasificacion(supabase: SupabaseClient, grupos: readonly string[]): Promise<FilaClasificacion[]> {
-  const c = await supabase.from("liga_clasificacion").select("grupo, pos, equipo, nuestro, pj, g, p, pf, pc, pts, pts_fuente")
+  const c = await supabase.from("liga_clasificacion").select("grupo, pos, equipo, nuestro, pj, g, p, pf, pc, pts, pts_fuente, sanc")
     .eq("temporada", TEMPORADA).in("grupo", grupos).order("grupo").order("pos");
   if (c.error) throw new Error(c.error.message);
   return (c.data ?? []) as FilaClasificacion[];

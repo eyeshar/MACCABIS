@@ -52,7 +52,7 @@ legend.fz-h2 { padding: 0; float: left; width: 100%; margin-bottom: 4px; }
   .fz .gs-bloque { padding: 12px; }
   .fz-pista { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 12px 4px; }
   .fz-ficha { padding: 10px 2px 6px; }
-  .fz-ficha-botones { gap: 2px; }
+  .fz-ficha-botones { gap: 3px; }
   .fz-pista > .fz-ficha:nth-child(4) { grid-column: span 2; }
   .fz-pista > .fz-ficha:nth-child(5):last-child { grid-column: 2 / span 2; }
 }
@@ -62,8 +62,9 @@ legend.fz-h2 { padding: 0; float: left; width: 100%; margin-bottom: 4px; }
 .fz-galon { position: absolute; top: -8px; right: -6px; width: 24px; height: 24px; border-radius: 50%; background: var(--c-amarillo); color: var(--c-sobre-acento); font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
 .es-vice > .fz-galon { background: var(--tarjeta); color: var(--c-amarillo); border: 1px solid var(--c-amarillo); }
 .fz-galon-linea { position: static; margin-left: 6px; width: 20px; height: 20px; font-size: 11px; vertical-align: middle; }
-.fz-ficha-botones { display: flex; gap: 4px; margin-top: 2px; }
-.fz-ficha-botones button { min-width: var(--toque); min-height: var(--toque); padding: 0 6px; border-radius: 8px; border: 1px solid var(--borde-fuerte); background: transparent; color: var(--tinta-suave); font-weight: 800; cursor: pointer; }
+/* Los tres botones (C, V, ↓) reparten el ancho de la ficha: nunca se salen de ella ni pisan la de al lado (móvil estrecho, Display Zoom del iPhone: 320 px). */
+.fz-ficha-botones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 100%; max-width: 156px; margin-top: 2px; }
+.fz-ficha-botones button { min-width: 0; min-height: var(--toque); padding: 0; border-radius: 8px; border: 1px solid var(--borde-fuerte); background: transparent; color: var(--tinta-suave); font-weight: 800; cursor: pointer; }
 .fz-ficha-botones button[aria-pressed="true"] { background: var(--c-amarillo); border-color: var(--c-amarillo); color: var(--c-sobre-acento); }
 .fz-ficha-botones button:disabled { opacity: 0.35; cursor: not-allowed; }
 .fz-banquillo li, .fz-fila, .fz-movs li, .fz-premios li, .fz-ultimas li { display: flex; align-items: center; gap: 10px; min-height: var(--toque); padding: 6px 0; border-bottom: 1px solid var(--linea-suave); }

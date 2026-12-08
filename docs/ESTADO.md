@@ -2,6 +2,12 @@
 
 > Foto de qué está hecho HOY. Se actualiza en cada sesión.
 
+## MdFantasy: las fichas de la alineación ya no se descuadran en el móvil (08/12/2026) — `claude/project-thread-5rgdpw`
+
+- **Qué pasaba** (captura de Iván, iPhone): en Plantilla, los botones C / V / ↓ de cada ficha se salían de ella y pisaban la de al lado y la línea de la pista. Solo con la pantalla a **320 px** de ancho (iPhone con «Zoom de pantalla» en «Texto más grande», o móviles pequeños): cada botón tenía un mínimo de 44 px y los tres no cabían en la ficha.
+- **Arreglo, solo CSS** (`mdfantasy/fantasy.css`): los tres botones se reparten el ancho de la ficha (como mucho 156 px), con 44 px de alto. Medido en local con las hojas de estilo reales a 320, 375, 390 y 720 px: ningún botón ni elemento se sale de su ficha (antes, a 320, se salían los de las cinco).
+- **Pruebas:** `typecheck` en verde; `pruebas:fantasy-pantallas` no arranca en el entorno de esta sesión (la base local no se deja crear como root) y la pasa Actions.
+
 ## «Cancelar evento» a la vista del gestor (08/12/2026; D209) — `claude/project-thread-u3zlys`
 
 - **Pantalla del evento** (`/evento/<id>`, gestores): botones «Editar» y «Cancelar entreno/evento» (o «Restablecer») bajo la cabecera, con confirmación; tras cancelar, vuelve a la pestaña WhatsApp con el mensaje listo.

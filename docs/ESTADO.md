@@ -2,6 +2,12 @@
 
 > Foto de qué está hecho HOY. Se actualiza en cada sesión.
 
+## «Cancelar evento» a la vista del gestor (08/12/2026; D209) — `claude/project-thread-u3zlys`
+
+- **Pantalla del evento** (`/evento/<id>`, gestores): botones «Editar» y «Cancelar entreno/evento» (o «Restablecer») bajo la cabecera, con confirmación; tras cancelar, vuelve a la pestaña WhatsApp con el mensaje listo.
+- **Editar el evento:** el bloque de cancelar/restablecer, arriba del todo (antes, al final de la página).
+- Sin cambio de esquema: mismo `cancelarEvento` de siempre (marca `cancelado`, aviso al móvil a los invitados de las dos próximas semanas, mensaje de WhatsApp).
+
 ## Sanciones (D208) y G3 J6 como derrota normal, contrastado con la oficial de la J7 (30/11/2026) — `feat/sanciones-liga`
 
 - **Clasificación oficial** (deportesweb, J7, consultada por Claude el 30/11): corrige lo apuntado esta mañana en dos partidos.

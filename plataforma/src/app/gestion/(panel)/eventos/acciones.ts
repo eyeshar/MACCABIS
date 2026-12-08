@@ -176,6 +176,16 @@ export async function guardarEvento(id: string, _prev: Estado, f: FormData): Pro
 
 // ---------------------------------------------------------------- cancelar y restablecer
 export async function cancelarEvento(id: string, alcance: "este" | "siguientes", restablecer: boolean) {
+  return cancelar(id, alcance, restablecer, null);
+}
+
+/** D209: el botón de la pantalla del evento (/evento/<id>). Solo ese evento; vuelve allí, a la pestaña WhatsApp, con el
+ *  mensaje de la cancelación listo para copiar. */
+export async function cancelarDesdeEvento(id: string, restablecer: boolean) {
+  return cancelar(id, "este", restablecer, "evento");
+}
+
+async function cancelar(id: string, alcance: "este" | "siguientes", restablecer: boolean, desde: "evento" | null) {
   const { supabase } = await exigirGestor();
   const [antes, todos] = await Promise.all([cargarEvento(supabase, id), cargarEventos(supabase)]);
   if (!antes) throw new Error("Ese evento ya no existe.");
@@ -193,6 +203,7 @@ export async function cancelarEvento(id: string, alcance: "este" | "siguientes",
   }
   if (antes.tipo === "liga") await revisarConvocatorias(objetivos.map((o) => o.fecha));
   refrescar();
+  if (desde === "evento") { revalidatePath(`/evento/${id}`); redirect(`/evento/${id}?tab=whatsapp&guardado=${restablecer ? "restablecido" : "cancelado"}`); }
   redirect(`/gestion/eventos/${id}?guardado=${restablecer ? "restablecido" : "cancelado"}${objetivos.length > 1 ? `-${objetivos.length}` : ""}`);
 }
 

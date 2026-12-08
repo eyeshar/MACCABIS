@@ -118,6 +118,7 @@ try {
   await captura(pj, 'calendario-jugador');
   await pj.goto(`${APP}/evento/${ent.id}`);
   ok(await visto(pj.getByTestId('horas-evento')), 'Evento (jugador): quedada y hora en grande');
+  ok((await pj.getByTestId('acciones-evento').count()) === 0, 'Evento (jugador): sin «Editar» ni «Cancelar»');
   ok((await pj.getByTestId('pestanas-evento').count()) === 0, 'Evento (jugador): sin pestañas de gestor');
   const evHtml = await pj.content();
   ok(!evHtml.includes('MOTIVO-SECRETO') && sinCodigos(evHtml), 'Evento (jugador): sin motivos de nadie ni códigos «(Dnn)»');
@@ -140,6 +141,7 @@ try {
   await captura(pg, 'semana-gestor');
   await pg.goto(`${APP}/evento/${ent.id}`);
   ok(await visto(pg.getByTestId('pestanas-evento')), 'Evento (gestor): pestañas');
+  ok(await visto(pg.getByTestId('acciones-evento').getByRole('button', { name: 'Cancelar entreno' })), 'Evento (gestor): «Cancelar entreno» a la vista');
   const pest = (await pg.getByTestId('pestanas-evento').locator('a').allTextContents()).map((t) => t.trim());
   ok(pest.join() === 'Respuestas,Grupos,Pase de lista,WhatsApp,Mi respuesta', `Evento (gestor, entreno): ${pest.join(' · ')}`);
   ok(await visto(pg.getByTestId('tabla-respuestas')) && (await pg.content()).includes('MOTIVO-SECRETO'), 'Evento (gestor): Respuestas por defecto, con los motivos');

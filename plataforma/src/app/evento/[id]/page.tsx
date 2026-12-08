@@ -10,6 +10,8 @@ import { accionMensajeDe, cambiosDeVisible, hhmm, mensajeWhatsApp, pistaEfectiva
 import { lineaEquipacion } from "@/lib/equipacion";
 import { resumenConvocatorias } from "@/lib/convocatoria/resumen";
 import CopiarTexto from "@/app/gestion/(panel)/eventos/CopiarTexto";
+import { cancelarDesdeEvento } from "@/app/gestion/(panel)/eventos/acciones";
+import BotonConfirmar from "@/components/BotonConfirmar";
 import CabeceraEvento from "./Cabecera";
 import VistaJugador from "./VistaJugador";
 import RespuestasGestor from "./RespuestasGestor";
@@ -30,9 +32,9 @@ const mayus = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
  *  solo para los gestores, pestañas: Respuestas (por defecto; antes /gestion/eventos/<id>/respuestas), Convocatoria
  *  (partidos) o Grupos (entrenos), Pase de lista (entrenos y partidos de liga, D192), WhatsApp y Mi respuesta (si también
  *  juega). La pestaña va en la URL (?tab=). */
-export default async function Evento({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string }> }) {
+export default async function Evento({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; guardado?: string }> }) {
   const { id } = await params;
-  const { tab } = await searchParams;
+  const { tab, guardado } = await searchParams;
   const { supabase } = await exigirSesion();
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const [gestor, mio] = await Promise.all([esGestorActual(), cargarMiEvento(id)]);
@@ -75,6 +77,18 @@ export default async function Evento({ params, searchParams }: { params: Promise
         titulo={tituloEvento(ev)} fecha={mayus(fechaLarga(ev.fecha))} quedada={hhmm(ev.quedada) ?? (ini ? restar20(ini) : null)} inicio={ini} fin={hhmm(ev.fin)}
         pista={pe.porConfirmar ? `Pista por confirmar${pe.motivo ? ` (${pe.motivo})` : ""}` : pe.texto} direccion={dir} mapa={dir ? enlaceMapa(dir) : null}
         cambio={null} cancelado={ev.estado === "cancelado"} />
+      {/* D209: editar y cancelar a la vista del gestor (antes, cancelar solo estaba al final de «Editar el evento»). */}
+      <div className="ev2-acciones" data-testid="acciones-evento">
+        <Link className="boton boton-contorno" href={`/gestion/eventos/${ev.id}`}>Editar</Link>
+        <form action={cancelarDesdeEvento.bind(null, ev.id, ev.estado === "cancelado")}>
+          <BotonConfirmar className={ev.estado === "cancelado" ? "boton boton-claro" : "boton boton-peligro"}
+            pregunta={ev.estado === "cancelado" ? "¿Restablecer este evento? Vuelve a salir como programado." : `¿Cancelar ${ev.tipo === "entreno" ? "este entreno" : "este evento"}? A los invitados les llega el aviso al móvil.`}>
+            {ev.estado === "cancelado" ? "Restablecer evento" : ev.tipo === "entreno" ? "Cancelar entreno" : "Cancelar evento"}
+          </BotonConfirmar>
+        </form>
+      </div>
+      {guardado === "cancelado" && <div className="aviso aviso-ok" role="status" data-testid="aviso-cancelado"><b>Evento cancelado.</b> A los invitados les llega el aviso al móvil; abajo tienes el mensaje para el grupo de WhatsApp.</div>}
+      {guardado === "restablecido" && <div className="aviso aviso-ok" role="status" data-testid="aviso-cancelado"><b>Evento restablecido.</b></div>}
       <nav className="ev2-pestanas" aria-label="Pestañas del evento" data-testid="pestanas-evento">
         {pestanas.map((p) => <Link key={p.id} href={p.id === "respuestas" ? `/evento/${ev.id}` : `/evento/${ev.id}?tab=${p.id}`} aria-current={actual === p.id ? "page" : undefined} replace>{p.texto}</Link>)}
       </nav>

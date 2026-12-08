@@ -200,6 +200,17 @@ try {
   await p.getByRole('button', { name: 'Restablecer solo este' }).click();
   await guardado(p);
   ok((await sql`select estado from public.eventos where id = ${id2}`)[0].estado === 'programado', 'restablecer vuelve a programado');
+  // D209: el botón de la pantalla del evento (/evento/<id>), a la vista del gestor; vuelve a la pestaña WhatsApp.
+  await p.goto(`${APP}/evento/${id2}`);
+  p.once('dialog', (d) => d.accept());
+  await p.getByTestId('acciones-evento').getByRole('button', { name: 'Cancelar entreno' }).click();
+  await p.waitForURL(/tab=whatsapp&guardado=cancelado/);
+  ok((await sql`select estado from public.eventos where id = ${id2}`)[0].estado === 'cancelado', 'pantalla del evento: «Cancelar entreno» lo cancela');
+  ok(await p.getByTestId('aviso-cancelado').isVisible() && (await p.getByTestId('pestana-whatsapp').textContent()).includes('Se cancela el entreno'), 'pantalla del evento: aviso y mensaje de cancelación en WhatsApp');
+  p.once('dialog', (d) => d.accept());
+  await p.getByTestId('acciones-evento').getByRole('button', { name: 'Restablecer evento' }).click();
+  await p.waitForURL(/guardado=restablecido/);
+  ok((await sql`select estado from public.eventos where id = ${id2}`)[0].estado === 'programado', 'pantalla del evento: «Restablecer evento» vuelve a programado');
 
   // ---------------------------------------------------------------- partido del Ayuntamiento
   // D99.10: el encuentro es siempre 20 minutos antes (se muestra calculado); de un partido del Ayuntamiento solo se

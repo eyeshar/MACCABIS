@@ -2272,3 +2272,11 @@ En esta máquina, el 25/11: las tres sesiones (14, 20 y 21/11), con la del 20/11
 **Además, G3 J6 (Café Hnos. Velasco Settas – Guindillas, 22/11/2026):** la app lo da como no presentado, con el bloque de Café vacío, pero la oficial **no** lo cuenta como incomparecencia (I=0, Sanc=0: derrota normal de 1 punto). Se apunta como **«sin hoja»** con su marcador, no como incomparecencia. Regla: manda la columna I de la oficial, no lo que enseñe la app.
 **Pruebas:** `test:liga` bloque 8 (sin sanción, con una, dos del mismo equipo —una sin jornada—, con incomparecencia, con el total oficial, y un equipo o grupo que no existe). Comprobado contra la oficial de la J7: G3 y G4 coinciden en puntos y posición de los 11 equipos.
 **Cómo se apunta una nueva:** `docs/RUTINAS/A_ACTAS.md` (una línea en `liga.sanciones`).
+
+## D209 — «Cancelar evento» a la vista del gestor (Iván, 08/12/2026; Code, `claude/project-thread-u3zlys`)
+**Caso:** Iván no encontraba cómo cancelar un evento. Existía desde D94 (marcar `cancelado`, nunca borrar; aviso al móvil D99.9 y mensaje de WhatsApp), pero escondido: pantalla del evento › pestaña WhatsApp › «Editar el evento» › final de la página, debajo del formulario y de la lista de respuestas.
+**Decisión** (Iván eligió «pantalla del evento y edición»):
+- **Pantalla del evento (`/evento/<id>`, solo gestores):** bajo la cabecera, «Editar» y «Cancelar entreno» / «Cancelar evento» (o «Restablecer evento» si ya lo está), con confirmación. Cancela **solo ese**; «este y los siguientes» sigue en la edición. Vuelve a la pestaña WhatsApp con el aviso «Evento cancelado» y el mensaje para el grupo listo.
+- **Editar el evento (`/gestion/eventos/<id>`):** el bloque «Cancelar / Restablecer» pasa arriba del todo, antes del mensaje y del formulario.
+- Mismo comportamiento que antes (`cancelarEvento`, D94/D99.9/D173): sin cambio de esquema ni de permisos.
+**Pruebas:** `pruebas:eventos-pantallas` (cancelar y restablecer desde la pantalla del evento) y `pruebas:estructura` (el gestor ve el botón; el jugador no).

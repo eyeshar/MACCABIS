@@ -79,6 +79,26 @@ export default async function EditarEvento({ params, searchParams }: { params: P
         </div>
       )}
 
+      {/* D209: arriba del todo, antes del mensaje y del formulario (antes estaba al final de la página). */}
+      <section className="gs-bloque" style={{ marginBottom: 16, maxWidth: 960 }} aria-labelledby="t-cancelar" data-testid="bloque-cancelar">
+        <h2 id="t-cancelar" style={{ fontSize: 22 }}>{evento.estado === "cancelado" ? "Restablecer el evento" : `Cancelar ${evento.tipo === "entreno" ? "este entreno" : "este evento"}`}</h2>
+        <p className="pequeno suave" style={{ margin: 0 }}>Un evento no se borra: se cancela (a los invitados de las dos próximas semanas les llega el aviso).</p>
+        <div className="botones" style={{ margin: 0 }}>
+          <form action={cancelarEvento.bind(null, evento.id, "este", evento.estado === "cancelado")}>
+            <BotonConfirmar className={evento.estado === "cancelado" ? "boton boton-claro" : "boton boton-peligro"} pregunta={evento.estado === "cancelado" ? "¿Restablecer este evento?" : "¿Cancelar este evento?"}>
+              {evento.estado === "cancelado" ? "Restablecer solo este" : `Cancelar solo este${evento.tipo === "entreno" ? " entreno" : ""}`}
+            </BotonConfirmar>
+          </form>
+          {evento.serie && siguientes > 1 && (
+            <form action={cancelarEvento.bind(null, evento.id, "siguientes", evento.estado === "cancelado")}>
+              <BotonConfirmar className="boton boton-peligro" pregunta={`¿${evento.estado === "cancelado" ? "Restablecer" : "Cancelar"} este y los ${siguientes - 1} siguientes?`}>
+                {evento.estado === "cancelado" ? "Restablecer este y los siguientes" : "Cancelar este y los siguientes"}
+              </BotonConfirmar>
+            </form>
+          )}
+        </div>
+      </section>
+
       <section className="gs-bloque" style={{ marginBottom: 16, maxWidth: 960 }} aria-labelledby="t-whatsapp" data-testid="mensaje-whatsapp">
         <h2 id="t-whatsapp" style={{ fontSize: 22 }}>{`Mensaje de WhatsApp para quien no tiene avisos · ${sinAvisos.length}`}</h2>
         {sinAvisos.length > 0 && <p className="pequeno" style={{ margin: 0 }}>Sin avisos: {sinAvisos.map((j) => j.nombre_visible).join(", ")}.</p>}
@@ -117,24 +137,6 @@ export default async function EditarEvento({ params, searchParams }: { params: P
         </section>
       )}
 
-      <section className="gs-bloque" style={{ marginTop: 16, maxWidth: 960 }} aria-labelledby="t-cancelar">
-        <h2 id="t-cancelar" style={{ fontSize: 22 }}>{evento.estado === "cancelado" ? "Restablecer el evento" : `Cancelar ${evento.tipo === "entreno" ? "este entreno" : "este evento"}`}</h2>
-        <p className="pequeno suave" style={{ margin: 0 }}>Un evento no se borra: se cancela (a los invitados de las dos próximas semanas les llega el aviso).</p>
-        <div className="botones" style={{ margin: 0 }}>
-          <form action={cancelarEvento.bind(null, evento.id, "este", evento.estado === "cancelado")}>
-            <BotonConfirmar className={evento.estado === "cancelado" ? "boton boton-claro" : "boton boton-peligro"} pregunta={evento.estado === "cancelado" ? "¿Restablecer este evento?" : "¿Cancelar este evento?"}>
-              {evento.estado === "cancelado" ? "Restablecer solo este" : `Cancelar solo este${evento.tipo === "entreno" ? " entreno" : ""}`}
-            </BotonConfirmar>
-          </form>
-          {evento.serie && siguientes > 1 && (
-            <form action={cancelarEvento.bind(null, evento.id, "siguientes", evento.estado === "cancelado")}>
-              <BotonConfirmar className="boton boton-peligro" pregunta={`¿${evento.estado === "cancelado" ? "Restablecer" : "Cancelar"} este y los ${siguientes - 1} siguientes?`}>
-                {evento.estado === "cancelado" ? "Restablecer este y los siguientes" : "Cancelar este y los siguientes"}
-              </BotonConfirmar>
-            </form>
-          )}
-        </div>
-      </section>
     </>
   );
 }

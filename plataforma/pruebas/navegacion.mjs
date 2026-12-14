@@ -229,6 +229,25 @@ try {
           await p.getByRole('button', { name: 'Contrastar' }).click();
           const res = p.locator('[data-testid="contraste-resultado"]');
           ok(await hasta(async () => (await res.count()) === 1) && /DIFIERE/.test(await res.textContent()) && (await res.textContent()).includes('G1 MdA: puntos calculada'), '/gestion/clasificacion: lo pegado se contrasta solo y dice «DIFIERE» con la diferencia', await res.textContent().catch(() => ''));
+          ok((await p.getByRole('button', { name: 'Guardar como oficial' }).isDisabled()) && /no casa/.test(await p.getByTestId('guardar-oficial-motivo').textContent()), '/gestion/clasificacion: una oficial incompleta no se puede guardar (D210)');
+
+          // D210: la oficial completa (la calculada publicada, con MdA por delante en el orden oficial) se guarda y /liga la enseña.
+          const liga = JSON.parse(fs.readFileSync(path.join(RAIZ, 'src', 'data', 'liga.json'), 'utf8'));
+          const largo = (e) => (e === 'MdA' ? 'MACCABI DE ACOSTAR' : e === 'MdL' ? 'MACCABI DE LEVANTAR' : e.toUpperCase());
+          const oficial = Object.entries(liga.grupos).flatMap(([g, x]) => [...x.clasificacion].sort((a, b) => Number(b.nuestro) - Number(a.nuestro))
+            .map((f) => `${g};${largo(f.equipo)};${f.pts ?? 0};${f.pj};${f.g};${f.p};${f.pf};${f.pc};0`)).join('\n');
+          const jOf = Math.max(...Object.values(liga.grupos).flatMap((x) => x.jornadas_cargadas));
+          await p.fill('#oficial', oficial);
+          await p.getByRole('button', { name: 'Contrastar' }).click();
+          await p.fill('#jornada-oficial', String(jOf));
+          await trasAccion(p, () => p.getByRole('button', { name: 'Guardar como oficial' }).click());
+          const guardado = p.getByTestId('guardar-oficial-resultado');
+          ok(await hasta(async () => (await guardado.count()) === 1) && new RegExp(`Guardada la oficial de G1 y G2 tras la J${jOf}`).test(await guardado.textContent()), '/gestion/clasificacion: «Guardar como oficial» la guarda', await guardado.textContent().catch(() => ''));
+          await p.goto(`${APP}/liga`);
+          const aviso = p.locator('[data-testid="liga-aviso"]');
+          ok(await hasta(async () => (await aviso.getAttribute('data-fuente')) === 'oficial') && new RegExp(`Oficial · tras la J${jOf}|oficial del Ayuntamiento · tras la J${jOf}`).test(await aviso.locator('summary').innerText()), '/liga: enseña la oficial guardada, con su jornada (D210)', await aviso.locator('summary').innerText().catch(() => ''));
+          const primera = await p.locator('[data-testid="liga-clasificacion"] tbody tr').first().getAttribute('class');
+          ok(/e-nos/.test(primera ?? ''), '/liga: en el orden oficial (MdA primero, como se guardó)', primera ?? '');
         }
         await p.goto(`${APP}/gestion`);
         await fotoEstatica(p, `gestion_${etiqueta}`);

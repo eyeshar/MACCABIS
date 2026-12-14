@@ -2,6 +2,13 @@
 
 > Foto de qué está hecho HOY. Se actualiza en cada sesión.
 
+## La clasificación oficial manda en la web (14/12/2026; D210) — `claude/project-thread-zoef8h`
+
+- **Rutina B, paso 7:** tras «Contrastar», **«Guardar como oficial»** con la jornada de Deportes/web. Se guarda en `liga_clasificacion_oficial` (migración `20261214100000_clasificacion_oficial`, solo aditiva; **pendiente de aplicar en el real**, D111, desde el equipo de Iván: `db:migrar -- --confirmar <ref>`). Sin aplicar, la web sigue como antes.
+- **`/liga` y la portada:** la oficial cuando llega a la última jornada con actas; de lunes a miércoles, la calculada marcada «provisional». El panel de gestión dice hasta qué jornada está guardada. Regla «la más reciente» **pendiente de que Iván la confirme**.
+- **No cambian** los resultados por partido, las estadísticas ni la calculada del pipeline. La J1 de MdA cuenta 16-62 en la tabla de la web (D165 sustituida ahí).
+- **Pruebas en local:** `typecheck`, `pruebas:clasificacion-oficial`, `pruebas:clasificacion-oficial-rls` (nueva), `pruebas:navegacion` y `pruebas:humo` (las dos con la liga de `data/`, como en Actions: aquí no hay `fuentes_fbm/`). `test:regresion`, `test:liga` y `pruebas:liga` no se pudieron pasar en esta sesión (sin `fuentes_fbm/` ni `.cache-jdm/`): no se toca el pipeline ni `data/`.
+
 ## MdFantasy: las fichas de la alineación ya no se descuadran en el móvil (08/12/2026) — `claude/project-thread-5rgdpw`
 
 - **Qué pasaba** (captura de Iván, iPhone): en Plantilla, los botones C / V / ↓ de cada ficha se salían de ella y pisaban la de al lado y la línea de la pista. Solo con la pantalla a **320 px** de ancho (iPhone con «Zoom de pantalla» en «Texto más grande», o móviles pequeños): cada botón tenía un mínimo de 44 px y los tres no cabían en la ficha.

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { cargarFuente } from "@/lib/eventos/fuente";
+import { cargarOficial } from "@/lib/clasificacionOficialFuente";
+import { TEMPORADA_LIGA } from "@/lib/estadisticas/liga";
 import { cargarEventos, cargarJugadores, cargarPistas } from "@/lib/eventos/datos";
 import { type Respuesta } from "@/lib/eventos/dominio";
 import "./eventos/eventos.css";
@@ -14,7 +16,7 @@ import { ClavesTarjeta } from "@/components/liga/Claves";
 import { clavesDeEquipo } from "@/lib/scouting/datos";
 import { clave } from "@/data/avisosEquipacion";
 import {
-  chipEquipacion, entrenoHabitual, estadoClasificacion, proximosPartidos, ultimosResultados, type Evento,
+  chipEquipacion, clasificaciones, entrenoHabitual, proximosPartidos, ultimosResultados, type Evento,
 } from "@/lib/publico";
 import { diaMes, diaSemanaCorto, hoyMadrid, sumarDias, textoSemana } from "@/lib/dias";
 import { estadoPedido } from "@/lib/pedidoRopa";
@@ -195,7 +197,10 @@ export default async function InicioGestion() {
   const planes = todos.filter((e) => esPlanFila(e) && e.fecha >= hoy && e.estado === "programado");
   const cambiosCal = oficiales.filter((e) => e.cambio_visible_en && e.fecha >= hoy).sort((a, b) => ((a.cambio_visible_en ?? "") < (b.cambio_visible_en ?? "") ? 1 : -1)).slice(0, 3);
   const ultimaImportacion = ((importaciones ?? []) as { id: string; por_nombre: string | null; en: string; aceptadas: number | null }[])[0] ?? null;
-  const porContrastar = /pendiente de contrastar/i.test(estadoClasificacion());
+  // D210: al día si la oficial guardada por la rutina B llega a la última jornada con actas en los dos grupos.
+  const clasOficial = clasificaciones(await cargarOficial(TEMPORADA_LIGA));
+  const porContrastar = clasOficial.some((g) => g.fuente.tipo !== "oficial");
+  const jOficial = Math.min(...clasOficial.map((g) => g.fuente.oficial ?? 0));
   const ddmm = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { timeZone: "Europe/Madrid", day: "2-digit", month: "2-digit" });
 
   return (
@@ -369,7 +374,7 @@ export default async function InicioGestion() {
             <ul className="gp-filas">
               <li data-testid="gp-clasificacion">
                 <span>Clasificación oficial</span>
-                {porContrastar ? <Link href="/gestion/clasificacion">Contrastar ›</Link> : <span className="pastilla pastilla-ok">Contrastada</span>}
+                {porContrastar ? <Link href="/gestion/clasificacion">{jOficial ? `Guardada hasta la J${jOficial} · Contrastar ›` : "Contrastar y guardar ›"}</Link> : <span className="pastilla pastilla-ok">Guardada J{jOficial}</span>}
               </li>
               <li data-testid="gp-calendario">
                 <span>Cambios del calendario</span>

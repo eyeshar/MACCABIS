@@ -275,6 +275,46 @@
       "comprobado": true
     },
     {
+      "grupo": "G3",
+      "jornada": 8,
+      "local": "GUERREROS MASTER",
+      "visitante": "GUINDILLAS",
+      "hoja": "liga_J08_G3_guerreros-master_vs_guindillas_b2aba7fb.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 8,
+      "local": "CAFÉ HNOS. VELASCO SETTAS",
+      "visitante": "MO ES MO",
+      "hoja": "liga_J08_G3_cafe-hnos-velasco-settas_vs_mo-es-mo_29dc223c.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 8,
+      "local": "ESTRELLA NEGRA",
+      "visitante": "LOS ANGELES DE JUANAS",
+      "hoja": "liga_J08_G3_estrella-negra_vs_los-angeles-de-juanas_694a55ad.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 8,
+      "local": "BEBERLY-TRONAS",
+      "visitante": "PANATHIMANKOS A",
+      "hoja": "liga_J08_G3_beberly-tronas_vs_panathimankos-a_cc0e9a28.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G3",
+      "jornada": 8,
+      "local": "SUPERLOSERS",
+      "visitante": "SAINZ DE VICUÑA",
+      "hoja": "liga_J08_G3_superlosers_vs_sainz-de-vicuna_a2af1d58.xlsx",
+      "comprobado": true
+    },
+    {
       "grupo": "G4",
       "jornada": 1,
       "local": "MAD FLOWERS",
@@ -547,6 +587,46 @@
       "comprobado": true
     },
     {
+      "grupo": "G4",
+      "jornada": 8,
+      "local": "UNICAJA DE CERVEZAS",
+      "visitante": "PANATHIMANKOS B",
+      "hoja": "liga_J08_G4_unicaja-de-cervezas_vs_panathimankos-b_7c6e5313.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G4",
+      "jornada": 8,
+      "local": "THE MOLOCHOFFF COCKTAIL",
+      "visitante": "PROYECTO DARWIN II",
+      "hoja": "liga_J08_G4_the-molochofff-cocktail_vs_proyecto-darwin-ii_68e319ba.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G4",
+      "jornada": 8,
+      "local": "ARTIC YONKIS",
+      "visitante": "OLMOS RENACIDOS",
+      "hoja": "liga_J08_G4_artic-yonkis_vs_olmos-renacidos_21e425dc.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G4",
+      "jornada": 8,
+      "local": "IMSERSO",
+      "visitante": "KRIPTOS TABERNA DE LA QUINA",
+      "hoja": "liga_J08_G4_imserso_vs_kriptos-taberna-de-la-quina_1f04c579.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G4",
+      "jornada": 8,
+      "local": "HIPERDESGUACE VICALVARO",
+      "visitante": "MAD FLOWERS",
+      "hoja": "liga_J08_G4_hiperdesguace-vicalvaro_vs_mad-flowers_060e06bb.xlsx",
+      "comprobado": true
+    },
+    {
       "grupo": "G5",
       "jornada": 1,
       "local": "ACCIÓN MUTANTE",
@@ -808,6 +888,38 @@
       "local": "ESTUDIABANTES",
       "visitante": "ACCIÓN MUTANTE",
       "hoja": "liga_J07_G5_estudiabantes_vs_accion-mutante_38917d88.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G5",
+      "jornada": 8,
+      "local": "LOS JUGONES",
+      "visitante": "NUSOTROS",
+      "hoja": "liga_J08_G5_los-jugones_vs_nusotros_84dec8cd.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G5",
+      "jornada": 8,
+      "local": "TROTAMUNDOS",
+      "visitante": "PERROS BB",
+      "hoja": "liga_J08_G5_trotamundos_vs_perros-bb_4d6db60f.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G5",
+      "jornada": 8,
+      "local": "CHIQUI Y DESGUACES",
+      "visitante": "DEVIL HOOPERS",
+      "hoja": "liga_J08_G5_chiqui-y-desguaces_vs_devil-hoopers_4dc58af9.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G5",
+      "jornada": 8,
+      "local": "ACCIÓN MUTANTE",
+      "visitante": "LLORONES FUERA",
+      "hoja": "liga_J08_G5_accion-mutante_vs_llorones-fuera_a882ce77.xlsx",
       "comprobado": true
     },
     {
@@ -1089,6 +1201,46 @@
       "visitante": "TOTEM BLUE",
       "hoja": "liga_J07_G6_roma-basket_vs_totem-blue_c5364414.xlsx",
       "comprobado": true
+    },
+    {
+      "grupo": "G6",
+      "jornada": 8,
+      "local": "CB MADRID",
+      "visitante": "MAFIA DEL ALCOHOL",
+      "hoja": "liga_J08_G6_cb-madrid_vs_mafia-del-alcohol_6f609f85.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G6",
+      "jornada": 8,
+      "local": "CLUB AGUIRRE",
+      "visitante": "TRIFASIC BLUNTERS",
+      "hoja": "liga_J08_G6_club-aguirre_vs_trifasic-blunters_e6fca370.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G6",
+      "jornada": 8,
+      "local": "DRINK TEAM",
+      "visitante": "FAKIN PANZAS",
+      "hoja": "liga_J08_G6_drink-team_vs_fakin-panzas_d009e5b4.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G6",
+      "jornada": 8,
+      "local": "CACIQUES",
+      "visitante": "PER C.B.",
+      "hoja": "liga_J08_G6_caciques_vs_per-c-b_073a1856.xlsx",
+      "comprobado": true
+    },
+    {
+      "grupo": "G6",
+      "jornada": 8,
+      "local": "UTURBU",
+      "visitante": "ROMA BASKET",
+      "hoja": "liga_J08_G6_uturbu_vs_roma-basket_179465bc.xlsx",
+      "comprobado": true
     }
   ],
   "jornadas": [
@@ -1143,6 +1295,12 @@
       "huecos": []
     },
     {
+      "grupo": "G3",
+      "jornada": 8,
+      "descansa": "SPV",
+      "huecos": []
+    },
+    {
       "grupo": "G4",
       "jornada": 1,
       "descansa": "UNICAJA DE CERVEZAS",
@@ -1191,6 +1349,12 @@
           "comprobado": true
         }
       ]
+    },
+    {
+      "grupo": "G4",
+      "jornada": 8,
+      "descansa": "PUMAS RABIOSOS",
+      "huecos": []
     },
     {
       "grupo": "G5",
@@ -1251,6 +1415,20 @@
       "huecos": []
     },
     {
+      "grupo": "G5",
+      "jornada": 8,
+      "descansa": "TAURUS",
+      "huecos": [
+        {
+          "local": "BARTEAM OSBORNE",
+          "visitante": "ESTUDIABANTES",
+          "motivo": "incomparecencia",
+          "nota": "incomparecencia de ESTUDIABANTES: no genera hoja (D29)",
+          "comprobado": true
+        }
+      ]
+    },
+    {
       "grupo": "G6",
       "jornada": 1,
       "descansa": "CACIQUES",
@@ -1290,6 +1468,12 @@
       "grupo": "G6",
       "jornada": 7,
       "descansa": "DRINK TEAM",
+      "huecos": []
+    },
+    {
+      "grupo": "G6",
+      "jornada": 8,
+      "descansa": "TOTEM BLUE",
       "huecos": []
     }
   ]

@@ -59,6 +59,8 @@ _(D178 —contacto de WhatsApp en Gestión › Jugadores y el texto del push del
 
 > Ordenado por lo que más trabajo manual le quita a Iván. Lo que necesita su OK (esquema, datos del real) lo dice.
 
+- [ ] **D206 ampliada: una hoja con el bloque del no presentado entero a cero (0 puntos, 00:00) cuenta como vacía** cuando hay una incomparecencia apuntada en `jornadas_hojas.csv`. Hoy para la rutina (G5 J8 Barteam Osborne – Estudiabantes, 14/12/2026: se apartó la hoja a mano a `privado/hojas_apartadas/`). Con su caso en `test:hojas-ajenas`.
+
 
 2. [ ] _(El contraste automático de la clasificación calculada con la oficial va en el apartado G del «Orden vigente».)_ **Evaluar los CSV de gesdeportiva.fbm.es/clubes** (clasificación y listado completo de partidos, D106) para la **rutina B**: contraste de la clasificación calculada con la oficial (D74) y posible calendario de los dos grupos sin Deportes/web.
    - Junto con: **Contrastar la clasificación calculada con la oficial** de Deportes/web (jueves 20:00) y, si hay incomparecencias, anotar sus puntos oficiales (D74).

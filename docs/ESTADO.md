@@ -9,6 +9,13 @@
 - **No cambian** los resultados por partido, las estadísticas ni la calculada del pipeline. La J1 de MdA cuenta 16-62 en la tabla de la web (D165 sustituida ahí).
 - **Pruebas en local:** `typecheck`, `pruebas:clasificacion-oficial`, `pruebas:clasificacion-oficial-rls` (nueva), `pruebas:navegacion` y `pruebas:humo` (las dos con la liga de `data/`, como en Actions: aquí no hay `fuentes_fbm/`). `test:regresion`, `test:liga` y `pruebas:liga` no se pudieron pasar en esta sesión (sin `fuentes_fbm/` ni `.cache-jdm/`): no se toca el pipeline ni `data/`.
 
+## Jornada 8 (13/12/2026), publicada por la rutina A a mano el 14/12 (`f9f9fa1`); MdFantasy puntuada
+
+- **Por qué no salió a las 13:00:** faltaban las actas (gesdeportiva, reCAPTCHA; se bajan a mano). Iván las bajó a las 20:15: **392935** (Rif 27–44 MdA, 44 = 44) y **393069** (Craps 40–28 MdL, 28 = 28). Sin «pend. acta».
+- **G5 J8, Barteam Osborne – Estudiabantes:** la FBM publicó la hoja con las dos plantillas y todo a cero (0-0, 00:00). La rutina paró («empate 0-0»). **Iván decidió: incomparecencia de Estudiabantes, 20-0 para Barteam** (línea 53 de `jornadas_hojas.csv` en Drive, sin `pts_no_presentado` ni sanción; copia previa en el scratchpad de la sesión del PC). D206 solo aparta la hoja si el bloque del no presentado viene **vacío**, y aquí traía jugadores a cero, así que volvió a parar. Arreglo puntual: la hoja (`estadisticaPartido_14122026 (23).xlsx`) se sacó de Drive a `privado/hojas_apartadas/` (la rutina lee también las subcarpetas de Drive). Si la FBM sube una corregida, entra como hoja nueva.
+- **Publicada** desde `Maccabis-rutina-a` con `-SinEspera`: «Jornada 8 publicada: Rif 27–44 MdA · Craps 40–28 MdL». `db:liga` (237 partidos), `db:asistencia`, `verificar_jornada` base (9 partidos de G1/G2) y una petición a `/liga` (D179): todo OK. Avisos ya conocidos; G1 J8 con 8 de 10 equipos.
+- **MdFantasy:** `fantasy_jornadas` tiene el 2026-12-13 y `fantasy_pendientes()` vuelve vacío (SQL de solo lectura, 14/12 20:56).
+
 ## MdFantasy: las fichas de la alineación ya no se descuadran en el móvil (08/12/2026) — `claude/project-thread-5rgdpw`
 
 - **Qué pasaba** (captura de Iván, iPhone): en Plantilla, los botones C / V / ↓ de cada ficha se salían de ella y pisaban la de al lado y la línea de la pista. Solo con la pantalla a **320 px** de ancho (iPhone con «Zoom de pantalla» en «Texto más grande», o móviles pequeños): cada botón tenía un mínimo de 44 px y los tres no cabían en la ficha.

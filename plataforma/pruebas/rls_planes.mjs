@@ -64,6 +64,9 @@ try {
   ok(!(await tabla('grupos_repartos')) && !cols.includes('oficial') && !cols.includes('ubicacion_lat'), 'revertir quita tablas y columnas nuevas');
   await migrar(sql, { log: () => {} });
   ok(await tabla('grupos_repartos') && (await sql`select count(*)::int n from public.pistas where lat is not null`)[0].n === 3, 'y se vuelve a aplicar (las tres pistas con coordenadas)');
+  // D211: «Jugadores por grupo» admite de 3 a 7 (migración 20261216100000_grupos_hasta_7).
+  const chk = (await sql`select pg_get_constraintdef(oid) d from pg_constraint where conname = 'grupos_repartos_tamano_check'`)[0]?.d ?? '';
+  ok(/>= 3/.test(chk) && /<= 7/.test(chk), 'grupos_repartos.tamano admite de 3 a 7 (D211)', chk);
   await sql`notify pgrst, 'reload schema'`;
   // PostgREST relee el esquema en segundo plano y, si la lectura coincide con la migración, puede quedarse con una caché a medias
   // (vista: crear_plan sí, editar_plan o responder_plan no -> «404 Could not find the function ... in the schema cache», que

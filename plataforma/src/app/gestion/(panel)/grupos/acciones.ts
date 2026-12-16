@@ -55,7 +55,7 @@ export async function guardarReparto(eventoId: string, r: Entrada): Promise<R<st
     nombre: (g.nombre || `Grupo ${i + 1}`).trim().slice(0, 40),
     personas: g.personas.filter((p) => validos.has(p) && !vistos.has(p) && vistos.add(p)),
   }));
-  const tamano = Math.min(6, Math.max(3, Math.round(r.tamano || 5)));
+  const tamano = Math.min(7, Math.max(3, Math.round(r.tamano || 5)));
   const fila = { nombre, tamano, grupos, cambiado_en: new Date().toISOString(), cambiado_por_nombre: quien };
   if (r.id) {
     const { error } = await supabase.from("grupos_repartos").update(fila).eq("id", r.id).eq("evento_id", eventoId);

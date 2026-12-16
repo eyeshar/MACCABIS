@@ -227,7 +227,7 @@ function buscar(js: JugadorGrupo[], tam: number[], juntos: Juntos | null, techo:
 }
 
 export function sugerirGrupos(e: EntradaGrupos): Sugerencia {
-  // La pantalla y la base van de 3 a 6 por grupo; la funcion admite hasta 8 (las pruebas miran grupos de 7).
+  // La pantalla y la base van de 3 a 7 por grupo (D211); la funcion admite hasta 8.
   const tamano = Math.min(8, Math.max(3, Math.round(e.tamano || 5)));
   const js = [...e.van].sort((a, b) => a.person_id.localeCompare(b.person_id));
   const tam = tamanos(js.length, tamano);

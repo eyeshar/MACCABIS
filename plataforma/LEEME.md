@@ -93,10 +93,9 @@ en los paneles de Supabase y Vercel.
    teclear en "Recibir código por correo".
 5. **Authentication → URL Configuration**:
    - **Site URL**: `https://maccabis.vercel.app`
-   - **Redirect URLs**: añade `https://maccabis.vercel.app/**` y `https://maccabis-*-web-tcpc.vercel.app/**` (el
-     segundo es el patrón de las vistas previas: "web-tcpc" es el **slug del equipo de Vercel** de Iván, no del
-     proyecto "web" de Tres Cantos — comprobado con la vista previa real
-     `https://maccabis-git-feat-plataforma-v0-web-tcpc.vercel.app`).
+   - **Redirect URLs**: añade `https://maccabis.vercel.app/**` y `https://maccabis-*-maccabis.vercel.app/**` (el
+     segundo es el patrón de las vistas previas: el último "maccabis" es el **slug del equipo de Vercel**, D212.
+     Hoy no se crean vistas previas: solo se publica producción desde GitHub Actions).
 
 ### 4. Cargar la base de datos (me lo pides a mí, o lo haces tú)
 Desde `plataforma/`. Todo lo que escribe en la base exige decir a cuál va (norma 19, D187): `--confirmar <ref>` para el

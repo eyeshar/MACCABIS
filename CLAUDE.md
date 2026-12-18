@@ -168,9 +168,8 @@ base en solo lectura y una sola petición a `/liga`; nota en D179).
 
 ## Producción y vistas previas: sin navegador automático (D179)
 
-**Norma de Iván (03/11/2026).** Motivo: el equipo de Vercel «Web TCPC» está hoy en Pro y pasará a Hobby (previsto el 23/11/2026, D188); allí la cuota de Active CPU (4 h/mes)
-es **del equipo, compartida con la web del club**. Pasarse no se cobra, pero Vercel puede **pausar los dos proyectos**, también la web de las
-familias. Las vistas previas gastan de la misma cuota.
+**Norma de Iván (03/11/2026).** Motivo: Maccabis está en Hobby (equipo propio desde D212); la cuota de Active CPU (4 h/mes) es **solo de Maccabis**, pero
+si se pasa Vercel puede **pausar el proyecto**. Pasarse no se cobra.
 
 - **Nunca se mide ni se verifica con navegador automático** (Playwright, Chrome sin ventana, `medir_velocidad.mjs`, `verificar_*.mjs`,
   una suite apuntada a una URL de Vercel) **contra producción ni contra las vistas previas de Vercel.**
@@ -179,9 +178,9 @@ familias. Las vistas previas gastan de la misma cuota.
   API que toca el cambio**. Sin recorridos completos y sin repetirla.
 - Para ver el gasto: panel del equipo en Vercel, o la observabilidad de Vercel (Active CPU por ruta). Siguiente medida: 10/11/2026.
 
-## Vercel: qué se construye (D149)
+## Vercel: dónde vive y cómo se publica (D212, antes D149)
 
-`plataforma/vercel.json` (la Root Directory de Vercel es `plataforma/`) tiene un `ignoreCommand` (`plataforma/scripts/vercel_construir.sh`): **un commit que no toca `plataforma/` no se construye** (ni producción ni vista previa); uno que toca cualquier cosa de `plataforma/`, también `src/data/`, sí. Compara contra el último commit desplegado de la rama o, si no lo hay, contra el primer padre (en un `merge --no-ff`, el `main` anterior). Si dudas, construye. **Región de las funciones: `"regions": ["dub1"]` en ese mismo `vercel.json` (D175), junto a la base de Supabase (eu-west-1); es del proyecto Maccabis, no toca Web TCPC.** Consecuencia: un commit de solo `docs` no genera vista previa ni despliegue. Nada de esto se cambia desde el panel de Vercel: el equipo «Web TCPC» es compartido con TCPC y su configuración la decide Iván.
+**Desde el 18/12/2026 el proyecto `maccabis` está en su propio equipo Hobby de Vercel, «Maccabis»** (cuenta de Iván que entra con Google; ya no comparte equipo ni cuota con Web TCPC). Esa cuenta no tiene GitHub enlazado (Vercel solo deja un GitHub por cuenta, y el de `eyeshar` sigue en la del TCPC), así que **Vercel no publica solo al hacer push**: publica `.github/workflows/desplegar.yml` (CLI de Vercel con el secreto `VERCEL_TOKEN`) en cada push a `main` que toque `plataforma/` (también `src/data/`), o a mano desde Actions («Run workflow»). Un commit de solo `docs` no se publica. **No hay vistas previas.** La Root Directory es `plataforma/` y la región `"regions": ["dub1"]` va en `plataforma/vercel.json` (D175), junto a la base de Supabase (eu-west-1). El conector de Vercel de Claude sigue en la cuenta del TCPC: para ver el proyecto, el navegador de Iván con la cuenta nueva. Nada del TCPC se toca.
 
 ## Worktrees (una sesión, un worktree; norma 11)
 

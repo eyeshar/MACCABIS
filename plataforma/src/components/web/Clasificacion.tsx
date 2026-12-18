@@ -8,6 +8,8 @@ export type GrupoClas = {
   equipo: "MDA" | "MDL";
   nombre: string;
   tras: number | null;
+  /** D210: «oficial» (la del Ayuntamiento) o «provisional» (la calculada con las actas, por delante de la oficial). */
+  marca?: string;
   filas: { pos: number; equipo: string; nuestro: boolean; g: number; p: number; dif: number; pts: number | null; href?: string | null }[];
   nuestroAbajo: { pos: number; equipo: string; nuestro: boolean; g: number; p: number; dif: number; pts: number | null; href?: string | null } | null;
 };
@@ -31,7 +33,7 @@ export default function Clasificacion({ grupos }: { grupos: GrupoClas[] }) {
           <div key={g.grupo} className="w-panel w-clas-grupo" data-grupo={g.grupo} data-oculto={visible !== g.grupo}>
             <div className="w-clas-cab">
               <h3>Grupo {g.grupo.slice(1)} · {g.nombre}</h3>
-              <span className="w-meta">{g.tras ? `Tras J${g.tras}` : "Sin jornadas"}</span>
+              <span className="w-meta">{g.tras ? `Tras J${g.tras}${g.marca ? ` · ${g.marca}` : ""}` : "Sin jornadas"}</span>
             </div>
             <table className="w-tabla">
               <thead><tr><th scope="col">#</th><th scope="col">Equipo</th><th scope="col">G-P</th><th scope="col">Dif</th><th scope="col">Pts</th></tr></thead>

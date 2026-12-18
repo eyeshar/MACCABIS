@@ -5,6 +5,7 @@ import rivalesJson from "@/data/estadisticas/rivales.json";
 import { equipoPorNombre, type Aviso, type Equipaciones } from "@/data/avisosEquipacion";
 import { avisoDe, coloresDe, proximoConAviso } from "@/lib/equipacion";
 import { partidosCalendario, type FuenteCalendario } from "@/lib/publico";
+import { clasificacionParaWeb, type FuenteClasificacion, type OficialPorGrupo } from "@/lib/clasificacionOficial";
 
 // Liga 26/27 publica (migrada de GitHub Pages): clasificacion calculada, resultados por jornada y ficha por equipo.
 // SOLO datos por equipo (D73): nada por jugador de otros equipos, que vive en la zona de gestion (Liga consolidada).
@@ -32,6 +33,8 @@ export type GrupoLiga = {
   clasificacion: FilaClasificacion[]; resultados: ResultadoLiga[]; descansan: Record<string, string[]>; equipos: Record<string, EquipoLiga>;
   // Aplazados de cada jornada («No comenzado» en la app, liga.aplazados): ni descansan ni les falta la hoja.
   aplazados?: Record<string, AplazadoLiga[]>;
+  /** D210: de dónde sale la clasificación que se enseña (la pone la página: oficial guardada o calculada). */
+  fuente_clasificacion?: FuenteClasificacion;
 };
 export type AplazadoLiga = { local: string; local_id: string; visitante: string; visitante_id: string; fecha: string | null };
 export const LIGA = ligaJson as unknown as { temporada: string; generado: string; grupos: Record<Grupo, GrupoLiga> };
@@ -73,8 +76,10 @@ export function partidoNuestro(equipo: "MDA" | "MDL", fecha: string | null) {
 }
 
 /** Lo que las pantallas publicas reciben de un grupo: sin casa/fuera (D129). */
-export function grupoParaPantalla(G: GrupoLiga): GrupoLiga {
-  return { ...G, equipos: Object.fromEntries(Object.entries(G.equipos).map(([k, e]) => [k, { id: e.id, nombre: e.nombre, nuestro: e.nuestro, media_pf: e.media_pf, media_pc: e.media_pc, media_dif: e.media_dif, ultimos: e.ultimos, racha: e.racha }])) };
+export function grupoParaPantalla(G: GrupoLiga, oficial?: OficialPorGrupo[string]): GrupoLiga {
+  // D210: la clasificación oficial guardada manda si llega a la última jornada con actas (clasificacionOficial.ts).
+  const c = clasificacionParaWeb(G.clasificacion, G.jornadas_cargadas, oficial);
+  return { ...G, clasificacion: c.filas, fuente_clasificacion: c.fuente, orden_provisional: c.fuente.tipo === "oficial" ? false : G.orden_provisional, equipos: Object.fromEntries(Object.entries(G.equipos).map(([k, e]) => [k, { id: e.id, nombre: e.nombre, nuestro: e.nuestro, media_pf: e.media_pf, media_pc: e.media_pc, media_dif: e.media_dif, ultimos: e.ultimos, racha: e.racha }])) };
 }
 
 export type Color = { camiseta: string; pantalon: string; css: string };

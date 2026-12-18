@@ -2,6 +2,13 @@
 
 > Foto de qué está hecho HOY. Se actualiza en cada sesión.
 
+## La clasificación oficial manda en la web (14/12/2026; D210) — `claude/project-thread-zoef8h`
+
+- **Rutina B, paso 7:** tras «Contrastar», **«Guardar como oficial»** con la jornada de Deportes/web. Se guarda en `liga_clasificacion_oficial` (migración `20261214100000_clasificacion_oficial`, solo aditiva; **pendiente de aplicar en el real**, D111, desde el equipo de Iván: `db:migrar -- --confirmar <ref>`). Sin aplicar, la web sigue como antes.
+- **`/liga` y la portada:** la oficial cuando llega a la última jornada con actas; de lunes a miércoles, la calculada marcada «provisional». El panel de gestión dice hasta qué jornada está guardada. Regla «la más reciente», elegida por Iván el 17/12.
+- **No cambian** los resultados por partido, las estadísticas ni la calculada del pipeline. La J1 de MdA cuenta 16-62 en la tabla de la web (D165 sustituida ahí).
+- **Pruebas en local:** `typecheck`, `pruebas:clasificacion-oficial`, `pruebas:clasificacion-oficial-rls` (nueva), `pruebas:navegacion` y `pruebas:humo` (las dos con la liga de `data/`, como en Actions: aquí no hay `fuentes_fbm/`). `test:regresion`, `test:liga` y `pruebas:liga` no se pudieron pasar en esta sesión (sin `fuentes_fbm/` ni `.cache-jdm/`): no se toca el pipeline ni `data/`.
+
 ## Entrenos del 23 y 30 de diciembre recuperados (18/12/2026; D213) — `claude/project-thread-67kzc8`
 
 - Iván confirma que **sí hay entreno el 23/12 y el 30/12** (D83 los había cancelado por Navidad). Siguen sin entreno el 06/01 y el 24/03: **29 entrenos** en la temporada.

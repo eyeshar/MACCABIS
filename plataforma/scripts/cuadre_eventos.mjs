@@ -7,7 +7,7 @@
 //  1. Los 40 partidos de liga de la tabla = los 40 de data/calendario_2026-27.json (leido en Deportes/web el
 //     02/10/2026): equipo, jornada, rival, local/visitante, fecha, hora y pista, uno a uno.
 //  2. Los 4 descansos (MdA en J4 y J15, MdL en J11 y J22) y que no hay ningun partido en esas jornadas.
-//  3. La serie de entrenos: 27 miercoles (31 menos los 4 sin sesion), con la excepcion del 07/10 en la Caja Magica.
+//  3. La serie de entrenos: 31 miercoles menos los cancelados de la fuente, con la excepcion del 07/10 en la Caja Magica.
 //  4. Contra la copia que ya vive en Supabase (liga_calendario, 44 filas): mismas fechas, horas, rivales y pistas.
 //     (liga_calendario guarda los rivales en formato Titulo y el calendario en MAYUSCULAS, tal como lo da el
 //     Ayuntamiento: es solo tipografia, por eso el rival se compara sin mayusculas ni puntos finales: 'MEJORADA 2012 C.B..'
@@ -79,8 +79,11 @@ export async function cuadrar(sql, { log = console.log, calendario, equipaciones
   ok(liga.filter((e) => e.equipo === 'MdA').length === 20 && liga.filter((e) => e.equipo === 'MdL').length === 20, '20 partidos de MdA y 20 de MdL');
 
   // 3. Entrenos
-  ok(entrenos.length === 29, 'la fuente genera 29 entrenos (31 miércoles menos 2 sin sesión, D213)', String(entrenos.length));
-  ok(ent.length === 29, 'la tabla tiene 29 entrenos de la serie', String(ent.length));
+  // Los miércoles sin sesión salen de la fuente (excepciones `cancelado`), no del código (D213: el 23/12 y el 30/12 volvieron).
+  const fuenteEnt = entrenosFuente ?? JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'entrenos_2026-27.json'), 'utf8'));
+  const sinSesion = fuenteEnt.excepciones.filter((x) => x.serie === 'entreno-semanal' && x.cancelado).map((x) => x.fecha);
+  ok(entrenos.length === 31 - sinSesion.length, `la fuente genera ${31 - sinSesion.length} entrenos (31 miércoles menos ${sinSesion.length} sin sesión)`, String(entrenos.length));
+  ok(ent.length === entrenos.length, `la tabla tiene ${entrenos.length} entrenos de la serie`, String(ent.length));
   let entIguales = 0;
   for (const x of entrenos) {
     const e = porClave.get(x.clave);
@@ -93,8 +96,8 @@ export async function cuadrar(sql, { log = console.log, calendario, equipaciones
     ok(!dif.length, `${x.clave} igual que la fuente`, dif.join('; '));
     if (!dif.length) entIguales++;
   }
-  log(`  entrenos: ${entIguales}/29 idénticos a data/entrenos_2026-27.json`);
-  for (const f of ['2027-01-06', '2027-03-24']) ok(!porClave.has(`entreno-semanal-${f}`), `sin entreno el ${f}`);
+  log(`  entrenos: ${entIguales}/${entrenos.length} idénticos a data/entrenos_2026-27.json`);
+  for (const f of sinSesion) ok(!porClave.has(`entreno-semanal-${f}`), `sin entreno el ${f}`);
   ok(ent.map((e) => dia(e.fecha)).sort().at(-1) === '2027-05-05', 'último entreno el 05/05/2027');
   ok(porClave.get('entreno-semanal-2026-10-07')?.pista_slug === 'caja-magica', '07/10: Caja Mágica de 20:00 a 21:00');
 

@@ -1,0 +1,56 @@
+# Publica la web (maccabis.vercel.app) en Vercel en cada push a main que toque plataforma/ (D212).
+#
+# Por qué así y no con el enlace de Git de Vercel: el proyecto pasa del equipo «Web TCPC» (Pro, compartido con la web
+# del TCPC) a un equipo Hobby propio en otra cuenta de Vercel. Vercel solo deja enlazar una cuenta de GitHub a una
+# cuenta de Vercel, y la de eyeshar sigue en la del TCPC; así que esta cuenta publica con la CLI y un token.
+#
+# APAGADO hasta que existan los secretos VERCEL_TOKEN, VERCEL_ORG_ID y VERCEL_PROJECT_ID (los pone Iván en GitHub →
+# Settings → Secrets and variables → Actions). Sin ellos, el trabajo termina sin hacer nada.
+#
+# El filtro de rutas hace lo que hacía el ignoreCommand de D149: un push que no toca plataforma/ no se publica. Un
+# push con varios commits cuenta todos. Se compila en Vercel (como antes), así que VERCEL_ENV, VERCEL_DEPLOYMENT_ID y
+# las variables de entorno del proyecto siguen igual. Sin vistas previas: solo producción.
+#
+# Coste cero: ubuntu-latest y repositorio público. Los registros son públicos: aquí no se imprime ningún secreto.
+name: Desplegar en Vercel
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plataforma/**"
+      - ".github/workflows/desplegar.yml"
+  workflow_dispatch:
+concurrency:
+  group: desplegar-produccion
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: ¿Hay secretos?
+        id: listo
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::notice::Faltan los secretos de Vercel: no se publica (D212, aún sin activar)."
+            echo "ok=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=si" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.listo.outputs.ok == 'si'
+      # Sin .git: la CLI no manda datos del commit. En Hobby, Vercel bloquea un despliegue cuyo autor de commit no es
+      # el dueño del equipo (los commits de Claude, o los de eyeshar con la cuenta nueva sin GitHub).
+      - name: Quitar la historia de git
+        if: steps.listo.outputs.ok == 'si'
+        run: rm -rf .git
+      # Desde la raíz: la Root Directory del proyecto en Vercel es plataforma/.
+      - name: Publicar en producción
+        if: steps.listo.outputs.ok == 'si'
+        run: npx --yes vercel@69.5.0 deploy --prod --yes --archive=tgz --token "$VERCEL_TOKEN" --meta githubCommitSha="$GITHUB_SHA"

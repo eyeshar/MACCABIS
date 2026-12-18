@@ -19,7 +19,7 @@ import { exigirDestino } from '../scripts/lib/destino.mjs';
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { args } = await exigirDestino(process.argv.slice(2), { conApi: true });
 const BASE = (args[0] || '').replace(/\/$/, '');
-if (!/^https:\/\/maccabis-[a-z0-9]+-web-tcpc\.vercel\.app$/.test(BASE)) { console.error('Uso: node pruebas/verificar_chat_preview.mjs https://maccabis-<id>-web-tcpc.vercel.app'); process.exit(2); }
+if (!/^https:\/\/maccabis-[a-z0-9]+-maccabis\.vercel\.app$/.test(BASE)) { console.error('Uso: node pruebas/verificar_chat_preview.mjs https://maccabis-<id>-maccabis.vercel.app'); process.exit(2); }
 const PREGUNTAS = [
   '¿cómo activo los avisos en iPhone?',
   '¿a qué hora es mi próximo partido y cómo llego?',

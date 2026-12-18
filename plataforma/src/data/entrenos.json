@@ -29,8 +29,6 @@
   ],
   "excepciones": [
     { "serie": "entreno-semanal", "fecha": "2026-10-07", "inicio": "20:00", "fin": "21:00", "pista": "caja-magica", "nota": "Cambiado solo esta semana." },
-    { "serie": "entreno-semanal", "fecha": "2026-12-23", "cancelado": true, "nota": "Navidad." },
-    { "serie": "entreno-semanal", "fecha": "2026-12-30", "cancelado": true, "nota": "Navidad." },
     { "serie": "entreno-semanal", "fecha": "2027-01-06", "cancelado": true, "nota": "Festivo: Epifanía del Señor." },
     { "serie": "entreno-semanal", "fecha": "2027-03-24", "cancelado": true, "nota": "Semana Santa." }
   ]

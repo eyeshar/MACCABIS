@@ -81,7 +81,7 @@ const SCRIPTS = [
   { id: 'verificar_real', f: 'pruebas/verificar_real.mjs', a: [], api: true },
   { id: 'verificar_produccion', f: 'pruebas/verificar_produccion.mjs', a: [], api: true },
   { id: 'verificar_jornada base', f: 'pruebas/verificar_jornada.mjs', a: ['base'] },
-  { id: 'verificar_chat_preview', f: 'pruebas/verificar_chat_preview.mjs', a: ['https://maccabis-abc123-web-tcpc.vercel.app'], api: true },
+  { id: 'verificar_chat_preview', f: 'pruebas/verificar_chat_preview.mjs', a: ['https://maccabis-abc123-maccabis.vercel.app'], api: true },
 ];
 // Casos que tienen que parar (ninguno combina --confirmar <ref del real> con la conexión del real: ese seguiría).
 const PARAN = [

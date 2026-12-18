@@ -2,6 +2,11 @@
 
 > Foto de qué está hecho HOY. Se actualiza en cada sesión.
 
+## Entrenos del 23 y 30 de diciembre recuperados (18/12/2026; D213) — `claude/project-thread-67kzc8`
+
+- Iván confirma que **sí hay entreno el 23/12 y el 30/12** (D83 los había cancelado por Navidad). Siguen sin entreno el 06/01 y el 24/03: **29 entrenos** en la temporada.
+- `data/entrenos_2026-27.json` sin esas dos cancelaciones (+ `datos:sync`); en la base real, los dos eventos insertados (mismos valores que el resto de la serie). La portada se refresca sola en un minuto, `/club` en cinco.
+
 ## Jornada 8 (13/12/2026), publicada por la rutina A a mano el 14/12 (`f9f9fa1`); MdFantasy puntuada
 
 - **Por qué no salió a las 13:00:** faltaban las actas (gesdeportiva, reCAPTCHA; se bajan a mano). Iván las bajó a las 20:15: **392935** (Rif 27–44 MdA, 44 = 44) y **393069** (Craps 40–28 MdL, 28 = 28). Sin «pend. acta».
@@ -1193,7 +1198,7 @@ _Última actualización: 28/10/2026: **«Pregunta al asistente»** con IA gratui
 
 ## Rediseño, respuestas de Iván al paso 1 (06/10/2026, noche, D81–D87) — ya en `main` (D88)
 - **Fundación 2013** confirmada (D81): «Desde 2013» se queda; no había ningún «2012» del club en la plataforma.
-- **Entrenos (D83):** sin entreno el 23/12/2026, 30/12/2026, 06/01/2027 y 24/03/2027; último el **05/05/2027** (27 entrenos). Festivos comprobados en la fuente oficial (madrid.es para 2026; Decreto 82/2026, BOCM 01/10/2026, para 2027; fiestas locales de 2027: 15/05 y 09/11): ningún otro miércoles festivo. Se ve en la portada, en `/club` y en `/calendario.ics`.
+- **Entrenos (D83):** sin entreno el ~~23/12/2026, 30/12/2026,~~ (sí hay, D213) 06/01/2027 y 24/03/2027; último el **05/05/2027** (27 entrenos; 29 desde D213). Festivos comprobados en la fuente oficial (madrid.es para 2026; Decreto 82/2026, BOCM 01/10/2026, para 2027; fiestas locales de 2027: 15/05 y 09/11): ningún otro miércoles festivo. Se ve en la portada, en `/club` y en `/calendario.ics`.
 - **`npm run jornada` sincroniza la plataforma (D84):** si la jornada cuadra, comprueba la privacidad de la asistencia y copia `plataforma/src/data/`; si no cuadra, no sincroniza. Rutinas A y B y `PROCEDIMIENTO_JORNADA.md` actualizados.
 - **Indexación (D85):** `/`, `/club` y `/privacidad` indexables (meta robots `index`, `sitemap.xml`); `/entrar`, `/mi-zona`, `/gestion` y `/auth` con noindex y en `Disallow`; las vistas previas de Vercel, noindex en todo.
 - **`/club` (D86):** qué es el club, MdA y MdL, cifras de historia (226 · 137 · 87, de los datos), entrenos y dónde jugamos (las dos instalaciones, D88), enlace a la rejilla de Historia de GitHub Pages. Menú y pie enlazan a `/club`.

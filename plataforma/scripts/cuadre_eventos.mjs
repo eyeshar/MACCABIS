@@ -79,8 +79,8 @@ export async function cuadrar(sql, { log = console.log, calendario, equipaciones
   ok(liga.filter((e) => e.equipo === 'MdA').length === 20 && liga.filter((e) => e.equipo === 'MdL').length === 20, '20 partidos de MdA y 20 de MdL');
 
   // 3. Entrenos
-  ok(entrenos.length === 27, 'la fuente genera 27 entrenos (31 miércoles menos 4 sin sesión)', String(entrenos.length));
-  ok(ent.length === 27, 'la tabla tiene 27 entrenos de la serie', String(ent.length));
+  ok(entrenos.length === 29, 'la fuente genera 29 entrenos (31 miércoles menos 2 sin sesión, D213)', String(entrenos.length));
+  ok(ent.length === 29, 'la tabla tiene 29 entrenos de la serie', String(ent.length));
   let entIguales = 0;
   for (const x of entrenos) {
     const e = porClave.get(x.clave);
@@ -93,8 +93,8 @@ export async function cuadrar(sql, { log = console.log, calendario, equipaciones
     ok(!dif.length, `${x.clave} igual que la fuente`, dif.join('; '));
     if (!dif.length) entIguales++;
   }
-  log(`  entrenos: ${entIguales}/27 idénticos a data/entrenos_2026-27.json`);
-  for (const f of ['2026-12-23', '2026-12-30', '2027-01-06', '2027-03-24']) ok(!porClave.has(`entreno-semanal-${f}`), `sin entreno el ${f}`);
+  log(`  entrenos: ${entIguales}/29 idénticos a data/entrenos_2026-27.json`);
+  for (const f of ['2027-01-06', '2027-03-24']) ok(!porClave.has(`entreno-semanal-${f}`), `sin entreno el ${f}`);
   ok(ent.map((e) => dia(e.fecha)).sort().at(-1) === '2027-05-05', 'último entreno el 05/05/2027');
   ok(porClave.get('entreno-semanal-2026-10-07')?.pista_slug === 'caja-magica', '07/10: Caja Mágica de 20:00 a 21:00');
 

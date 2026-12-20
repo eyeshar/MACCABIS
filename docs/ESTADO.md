@@ -2,6 +2,16 @@
 
 > Foto de qué está hecho HOY. Se actualiza en cada sesión.
 
+## J5 aplazada del MdA (20/12/2026): MdA 63–41 Nabuco TD, publicada con «pend. acta» (`ae8ac7f`); rutina B sin cambios
+
+- **Hojas** (S21, Enlace Móvil, a mano el domingo por la noche): la nuestra (G1 J5, 20/12, 12:15, Moratalaz P2) y la del otro aplazado del G1, **Chavalitros 42–41 Litros de Mahou** (G1 J8, 20/12, 13:30). Google Drive para Windows estaba cerrado en el PC: arrancado.
+- **Hoja de Nabuco con una falta sin jugador** (20 por jugador, 21 de equipo; puntos y tiros cuadran): `npm run jornada` paró. **Iván la acepta solo para esa hoja**, como la de Craps (D205): `liga.excepciones_sumas`, PR #120 (Actions en verde, mergeado el mismo día, D207). En el mismo PR, MdA–Nabuco fuera de `liga.aplazados`.
+- **Publicada** desde `Maccabis-rutina-a` con `npm run jornada` (sin acta: D71, «pend. acta»; máximos anotadores Jon Esteban 20, Andrés Martínez 15, Adriano Gianatti 14). `test:regresion`, `test:liga`, `test:privacidad`, `check:historia`, `check:copias` en verde; `db:liga` (239 partidos), `db:asistencia` y `verificar_jornada` base OK. **Falta el acta**: cuando esté en Descargas, la rutina A la enlaza y valida el 63–41.
+- **Hoja a cero del Barteam–Estudiabantes (G5 J8) otra vez en Drive**: FolderSync la había vuelto a subir desde el S21 y por eso paró la rutina A el 17/12 (9:45 y 13:00). Con el OK de Iván: a la papelera del S21 y fuera de Drive (`privado/hojas_apartadas/desde_drive_2026-12-20/`). Vale el registro (incomparecencia).
+- **Rutina B** (Deportes/web, 20/12): **0 cambios** en los 44 partidos y descansos de MdA y MdL, revisión registrada. Clasificación oficial tras la J8: **MdA 1.º del G1** (12 pts, 6-0, 341-150), **MdL 4.º del G2** (12 pts, 4-4, 406-325); Sanc 0 en los dos grupos. El contraste dice DIFIERE solo por el Quinto Tiempo–Vanner (G2 J7: oficial 35-59, hoja 35-53; no cambia ganador ni puntos. D210, «manda la oficial», está en la rama `claude/project-thread-zoef8h`, **sin mergear en `main`**) y las dos conocidas de la J1 (D165). Deportes/web trae RIF–Chupitimanguis (G1 J4) el **13/02/2027 17:45** («Reprogramado»): `liga.aplazados` sigue con la fecha de relleno 01/08/2027.
+- **MdFantasy:** puntuada sola por la tarea de avisos a las 21:45 UTC (`fantasy_jornadas` con el 2026-12-20, ronda 2, MdA «gana», sin nombres sin casar; `fantasy_pendientes()` vacío). SQL de solo lectura.
+- **Web:** el workflow «Desplegar en Vercel» de `ae8ac7f` en verde y `verificar_jornada web` con `/liga` bien (J8 de los dos grupos). Su único FALLO es la espera al despliegue: busca despliegues «Production» en GitHub y el workflow ya no los crea (solo hay de `github-pages`), así que esa espera siempre agota los 10 minutos. **Falso aviso; arreglar el script** (mirar el run de Actions en vez de `deployments?environment=Production`).
+
 ## Entrenos del 23 y 30 de diciembre recuperados (18/12/2026; D213) — `claude/project-thread-67kzc8`
 
 - Iván confirma que **sí hay entreno el 23/12 y el 30/12** (D83 los había cancelado por Navidad). Siguen sin entreno el 06/01 y el 24/03: **29 entrenos** en la temporada.

@@ -1,6 +1,6 @@
 {
  "temporada": "2026-27",
- "generado": "2026-12-14",
+ "generado": "2026-12-20",
  "clasificacion_estado": "Clasificación calculada con las Bases del 47 JDM a partir de las hojas de estadística; pendiente de contrastar con la oficial (las incomparecencias restan puntos y no generan hoja, D29).",
  "puntuacion": {
   "victoria": 2,
@@ -30,29 +30,42 @@
      "id": "mda",
      "equipo": "MdA",
      "nuestro": true,
-     "pj": 6,
-     "g": 6,
+     "pj": 7,
+     "g": 7,
      "p": 0,
-     "pf": 341,
-     "pc": 148,
-     "dif": 193,
-     "pts": 12
+     "pf": 404,
+     "pc": 189,
+     "dif": 215,
+     "pts": 14
     },
     {
      "pos": 2,
      "id": "nabuco-td",
      "equipo": "Nabuco TD",
      "nuestro": false,
-     "pj": 6,
+     "pj": 7,
      "g": 6,
-     "p": 0,
-     "pf": 333,
-     "pc": 212,
-     "dif": 121,
-     "pts": 12
+     "p": 1,
+     "pf": 374,
+     "pc": 275,
+     "dif": 99,
+     "pts": 13
     },
     {
      "pos": 3,
+     "id": "chavalitros",
+     "equipo": "Chavalitros",
+     "nuestro": false,
+     "pj": 7,
+     "g": 5,
+     "p": 2,
+     "pf": 295,
+     "pc": 202,
+     "dif": 93,
+     "pts": 12
+    },
+    {
+     "pos": 4,
      "id": "chupitimanguis",
      "equipo": "Chupitimanguis",
      "nuestro": false,
@@ -65,7 +78,7 @@
      "pts": 11
     },
     {
-     "pos": 4,
+     "pos": 5,
      "id": "los-khinkis-rusos",
      "equipo": "Los Khinkis Rusos",
      "nuestro": false,
@@ -78,7 +91,7 @@
      "pts": 11
     },
     {
-     "pos": 5,
+     "pos": 6,
      "id": "tropicaleros",
      "equipo": "Tropicaleros",
      "nuestro": false,
@@ -91,30 +104,17 @@
      "pts": 11
     },
     {
-     "pos": 6,
-     "id": "chavalitros",
-     "equipo": "Chavalitros",
-     "nuestro": false,
-     "pj": 6,
-     "g": 4,
-     "p": 2,
-     "pf": 253,
-     "pc": 161,
-     "dif": 92,
-     "pts": 10
-    },
-    {
      "pos": 7,
      "id": "litros-de-mahou",
      "equipo": "Litros de Mahou",
      "nuestro": false,
-     "pj": 7,
+     "pj": 8,
      "g": 2,
-     "p": 5,
-     "pf": 275,
-     "pc": 431,
-     "dif": -156,
-     "pts": 9
+     "p": 6,
+     "pf": 316,
+     "pc": 473,
+     "dif": -157,
+     "pts": 10
     },
     {
      "pos": 8,
@@ -838,6 +838,35 @@
      }
     },
     {
+     "id": "g1-j05-mda-nabuco-td",
+     "jornada": 5,
+     "fecha": "2026-12-20",
+     "local": "MdA",
+     "local_id": "mda",
+     "visitante": "Nabuco TD",
+     "visitante_id": "nabuco-td",
+     "pl": 63,
+     "pv": 41,
+     "est": {
+      "local": {
+       "pts": 63,
+       "t2": 16,
+       "t3": 6,
+       "tl": 13,
+       "tl_int": 21,
+       "faltas": 19
+      },
+      "visitante": {
+       "pts": 41,
+       "t2": 9,
+       "t3": 5,
+       "tl": 8,
+       "tl_int": 21,
+       "faltas": 21
+      }
+     }
+    },
+    {
      "id": "g1-j06-chavalitros-chupitimanguis",
      "jornada": 6,
      "fecha": "2026-11-22",
@@ -1128,6 +1157,35 @@
      }
     },
     {
+     "id": "g1-j08-chavalitros-litros-de-mahou",
+     "jornada": 8,
+     "fecha": "2026-12-13",
+     "local": "Chavalitros",
+     "local_id": "chavalitros",
+     "visitante": "Litros de Mahou",
+     "visitante_id": "litros-de-mahou",
+     "pl": 42,
+     "pv": 41,
+     "est": {
+      "local": {
+       "pts": 42,
+       "t2": 15,
+       "t3": 2,
+       "tl": 6,
+       "tl_int": 22,
+       "faltas": 14
+      },
+      "visitante": {
+       "pts": 41,
+       "t2": 7,
+       "t3": 8,
+       "tl": 3,
+       "tl_int": 13,
+       "faltas": 17
+      }
+     }
+    },
+    {
      "id": "g1-j08-chupitimanguis-enfermos-del-aro",
      "jornada": 8,
      "fecha": "2026-12-13",
@@ -1267,9 +1325,7 @@
      "Chupitimanguis"
     ],
     "8": [
-     "Litros de Mahou",
-     "Vallekas Basket",
-     "Chavalitros"
+     "Vallekas Basket"
     ]
    },
    "aplazados": {
@@ -1281,15 +1337,6 @@
       "visitante_id": "chupitimanguis",
       "fecha": "2027-08-01"
      }
-    ],
-    "5": [
-     {
-      "local": "MdA",
-      "local_id": "mda",
-      "visitante": "Nabuco TD",
-      "visitante_id": "nabuco-td",
-      "fecha": "2026-12-20"
-     }
     ]
    },
    "equipos": {
@@ -1297,9 +1344,9 @@
      "nombre": "MdA",
      "nuestro": true,
      "id": "mda",
-     "media_pf": 56.8,
-     "media_pc": 24.7,
-     "media_dif": 32.2,
+     "media_pf": 57.7,
+     "media_pc": 27,
+     "media_dif": 30.7,
      "ultimos": [
       "G",
       "G",
@@ -1309,16 +1356,16 @@
      ],
      "racha": {
       "tipo": "G",
-      "n": 6
+      "n": 7
      },
      "casa": {
-      "pj": 2,
-      "g": 2,
+      "pj": 3,
+      "g": 3,
       "p": 0,
-      "pf": 142,
-      "pc": 45,
-      "media_pf": 71,
-      "media_pc": 22.5
+      "pf": 205,
+      "pc": 86,
+      "media_pf": 68.3,
+      "media_pc": 28.7
      },
      "fuera": {
       "pj": 4,
@@ -1334,19 +1381,19 @@
      "nombre": "Nabuco TD",
      "nuestro": false,
      "id": "nabuco-td",
-     "media_pf": 55.5,
-     "media_pc": 35.3,
-     "media_dif": 20.2,
+     "media_pf": 53.4,
+     "media_pc": 39.3,
+     "media_dif": 14.1,
      "ultimos": [
       "G",
       "G",
-      "G",
+      "P",
       "G",
       "G"
      ],
      "racha": {
       "tipo": "G",
-      "n": 6
+      "n": 2
      },
      "casa": {
       "pj": 3,
@@ -1358,13 +1405,50 @@
       "media_pc": 32.7
      },
      "fuera": {
+      "pj": 4,
+      "g": 3,
+      "p": 1,
+      "pf": 219,
+      "pc": 177,
+      "media_pf": 54.8,
+      "media_pc": 44.2
+     }
+    },
+    "chavalitros": {
+     "nombre": "Chavalitros",
+     "nuestro": false,
+     "id": "chavalitros",
+     "media_pf": 42.1,
+     "media_pc": 28.9,
+     "media_dif": 13.3,
+     "ultimos": [
+      "P",
+      "G",
+      "P",
+      "G",
+      "G"
+     ],
+     "racha": {
+      "tipo": "G",
+      "n": 2
+     },
+     "casa": {
+      "pj": 4,
+      "g": 2,
+      "p": 2,
+      "pf": 173,
+      "pc": 140,
+      "media_pf": 43.2,
+      "media_pc": 35
+     },
+     "fuera": {
       "pj": 3,
       "g": 3,
       "p": 0,
-      "pf": 178,
-      "pc": 114,
-      "media_pf": 59.3,
-      "media_pc": 38
+      "pf": 122,
+      "pc": 62,
+      "media_pf": 40.7,
+      "media_pc": 20.7
      }
     },
     "chupitimanguis": {
@@ -1478,60 +1562,23 @@
       "media_pc": 44.3
      }
     },
-    "chavalitros": {
-     "nombre": "Chavalitros",
-     "nuestro": false,
-     "id": "chavalitros",
-     "media_pf": 42.2,
-     "media_pc": 26.8,
-     "media_dif": 15.3,
-     "ultimos": [
-      "G",
-      "P",
-      "G",
-      "P",
-      "G"
-     ],
-     "racha": {
-      "tipo": "G",
-      "n": 1
-     },
-     "casa": {
-      "pj": 3,
-      "g": 1,
-      "p": 2,
-      "pf": 131,
-      "pc": 99,
-      "media_pf": 43.7,
-      "media_pc": 33
-     },
-     "fuera": {
-      "pj": 3,
-      "g": 3,
-      "p": 0,
-      "pf": 122,
-      "pc": 62,
-      "media_pf": 40.7,
-      "media_pc": 20.7
-     }
-    },
     "litros-de-mahou": {
      "nombre": "Litros de Mahou",
      "nuestro": false,
      "id": "litros-de-mahou",
-     "media_pf": 39.3,
-     "media_pc": 61.6,
-     "media_dif": -22.3,
+     "media_pf": 39.5,
+     "media_pc": 59.1,
+     "media_dif": -19.6,
      "ultimos": [
       "P",
-      "P",
       "G",
+      "P",
       "P",
       "P"
      ],
      "racha": {
       "tipo": "P",
-      "n": 2
+      "n": 3
      },
      "casa": {
       "pj": 4,
@@ -1543,13 +1590,13 @@
       "media_pc": 59.2
      },
      "fuera": {
-      "pj": 3,
+      "pj": 4,
       "g": 0,
-      "p": 3,
-      "pf": 97,
-      "pc": 194,
-      "media_pf": 32.3,
-      "media_pc": 64.7
+      "p": 4,
+      "pf": 138,
+      "pc": 236,
+      "media_pf": 34.5,
+      "media_pc": 59
      }
     },
     "rif": {

@@ -4,12 +4,13 @@ import AvisoTarjeta from "@/components/AvisoTarjeta";
 import Clasificacion, { type GrupoClas } from "@/components/web/Clasificacion";
 import CalendarioPublico, { type EventoPublico } from "@/components/web/CalendarioPublico";
 import {
-  chipEquipacion, clasificaciones, estadoClasificacion, eventosTemporada, lideres, proximosPartidos, resumenHistoria,
+  chipEquipacion, clasificaciones, notaClasificacion, eventosTemporada, lideres, proximosPartidos, resumenHistoria,
   top, ultimosResultados, type Proximo, type Resultado,
 } from "@/lib/publico";
 import { diaLargo, diaMes, diaMesLargo } from "@/lib/dias";
 import { FUNDACION, GRUPO_EQUIPO, NOMBRE_EQUIPO } from "@/lib/web";
-import { fichaPorNombre, hrefPartido, partidoNuestro } from "@/lib/estadisticas/liga";
+import { fichaPorNombre, hrefPartido, partidoNuestro, TEMPORADA_LIGA } from "@/lib/estadisticas/liga";
+import { cargarOficial } from "@/lib/clasificacionOficialFuente";
 import AnadirCalendario from "./AnadirCalendario";
 import { cargarFuente } from "@/lib/eventos/fuente";
 
@@ -72,14 +73,16 @@ function Marcador({ r }: { r: Resultado }) {
 /** `hoy`: la fecha de la portada (AAAA-MM-DD); la de hoy en Madrid salvo en pruebas y revisiones (?hoy=). */
 export default async function PortadaPublica({ hoy }: { hoy: string }) {
 
-  const fuente = await cargarFuente(); // tabla de eventos (D94); sin ella, los ficheros del repo
+  // Tabla de eventos (D94; sin ella, los ficheros del repo) y la oficial guardada por la rutina B (D210), a la vez.
+  const [fuente, oficial] = await Promise.all([cargarFuente(), cargarOficial(TEMPORADA_LIGA)]);
   const proximos = proximosPartidos(hoy, undefined, fuente);
   const mismaFecha = proximos.length > 1 && proximos.every((p) => p.evento.fecha === proximos[0].evento.fecha && p.evento.jornada === proximos[0].evento.jornada);
   const resultados = ultimosResultados(hoy);
-  const grupos: GrupoClas[] = clasificaciones().map((g) => {
+  const clas = clasificaciones(oficial);
+  const grupos: GrupoClas[] = clas.map((g) => {
     const t = top(g.filas);
     const conFicha = <T extends { equipo: string }>(f: T) => ({ ...f, href: fichaPorNombre(f.equipo, g.grupo) });
-    return { grupo: g.grupo, equipo: g.equipo, nombre: NOMBRE_EQUIPO[g.equipo], tras: g.tras, filas: t.arriba.map(conFicha), nuestroAbajo: t.nuestroAbajo ? conFicha(t.nuestroAbajo) : null };
+    return { grupo: g.grupo, equipo: g.equipo, nombre: NOMBRE_EQUIPO[g.equipo], tras: g.tras, marca: g.fuente.tipo === "oficial" ? "oficial" : g.fuente.oficial != null ? "provisional" : undefined, filas: t.arriba.map(conFicha), nuestroAbajo: t.nuestroAbajo ? conFicha(t.nuestroAbajo) : null };
   });
   const lid = lideres();
   const historia = resumenHistoria();
@@ -132,7 +135,7 @@ export default async function PortadaPublica({ hoy }: { hoy: string }) {
           <Link className="w-mas" href="/liga">Clasificación completa y resultados →</Link>
         </div>
         <Clasificacion grupos={grupos} />
-        <p className="w-nota">{estadoClasificacion()}</p>
+        <p className="w-nota" data-testid="nota-clasificacion">{notaClasificacion(clas)}</p>
       </section>
 
       <section id="plantilla" className="w-dentro w-seccion" aria-labelledby="t-lideres">

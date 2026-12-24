@@ -45,6 +45,8 @@ export default function LigaGrupoPanel({ grupos, generado, colores, contra, grup
   const js = G.jornadas_cargadas;
   const jActual = jornada != null && js.includes(jornada) ? jornada : js[js.length - 1];
   const hayPend = G.clasificacion.some((x) => x.pts == null);
+  // D210: de dónde sale la tabla (la oficial guardada por la rutina B o la calculada); los grupos ajenos no la llevan.
+  const fuente = esAjeno ? undefined : grupos[g === "G2" ? "G2" : "G1"].fuente_clasificacion;
   // D208: la columna «Sanc» (puntos que resta la oficial por sancion) solo sale si algun equipo del grupo tiene sancion.
   const haySanc = G.clasificacion.some((x) => x.sanc);
   const eqs = Object.values(G.equipos).sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
@@ -70,13 +72,32 @@ export default function LigaGrupoPanel({ grupos, generado, colores, contra, grup
           </div>
         </Control>
       </div>
-      <details className="e-aviso e-aviso-plegable" data-testid="liga-aviso">
-        <summary>
-          <span className="e-solo-ancho">Calculada con las hojas de la FBM · pendiente de contrastar con la oficial</span>
-          <span className="e-solo-estrecho">Calculada · pendiente de la oficial</span> <span aria-hidden="true">ⓘ</span>
-        </summary>
-        <p>Victoria 2 puntos, derrota 1 (Bases del 47 JDM). Las incomparecencias restan puntos y no generan hoja: el equipo que no se presenta toma sus puntos de la clasificación oficial.</p>
-        <p>Desempate según las Bases (2.9): puntos y diferencia en los partidos entre los empatados, diferencia general, cociente y puntos a favor. PF/PC = puntos a favor y en contra.</p>
+      <details className="e-aviso e-aviso-plegable" data-testid="liga-aviso" data-fuente={fuente?.tipo ?? "calculada"}>
+        {fuente?.tipo === "oficial" ? (
+          <>
+            <summary>
+              <span className="e-solo-ancho">Clasificación oficial del Ayuntamiento · tras la J{fuente.tras}</span>
+              <span className="e-solo-estrecho">Oficial · tras la J{fuente.tras}</span> <span aria-hidden="true">ⓘ</span>
+            </summary>
+            <p>La publica el Ayuntamiento (Deportes/web) y aquí se actualiza los jueves. Manda sobre la que calculamos con las hojas de la FBM: el orden, los puntos y los tantos son los suyos.</p>
+            <p>Los resultados de cada partido (abajo) salen de las actas y las hojas: alguno puede no cuadrar con la oficial (la J1 de MdA, 14-62 en el acta y 16-62 en la oficial). PF/PC = puntos a favor y en contra.</p>
+          </>
+        ) : (
+          <>
+            <summary>
+              {fuente?.oficial != null ? (
+                <><span className="e-solo-ancho">Calculada con las hojas de la FBM · provisional hasta la oficial del jueves</span>
+                <span className="e-solo-estrecho">Calculada · provisional</span></>
+              ) : (
+                <><span className="e-solo-ancho">Calculada con las hojas de la FBM · pendiente de contrastar con la oficial</span>
+                <span className="e-solo-estrecho">Calculada · pendiente de la oficial</span></>
+              )} <span aria-hidden="true">ⓘ</span>
+            </summary>
+            {fuente?.oficial != null && <p>La oficial del Ayuntamiento va por la J{fuente.oficial}; esta ya cuenta las actas de la J{fuente.tras}. El jueves se cambia por la oficial.</p>}
+            <p>Victoria 2 puntos, derrota 1 (Bases del 47 JDM). Las incomparecencias restan puntos y no generan hoja: el equipo que no se presenta toma sus puntos de la clasificación oficial.</p>
+            <p>Desempate según las Bases (2.9): puntos y diferencia en los partidos entre los empatados, diferencia general, cociente y puntos a favor. PF/PC = puntos a favor y en contra.</p>
+          </>
+        )}
       </details>
 
       <SecH titulo="Clasificación" />
@@ -108,7 +129,7 @@ export default function LigaGrupoPanel({ grupos, generado, colores, contra, grup
         </table>
       </CajaTabla>
       {haySanc && <Nota>Sanc: puntos que la clasificación oficial resta por sanción; ya están descontados en Pts.</Nota>}
-      {(hayPend || G.orden_provisional) && <Nota>Orden provisional: hay equipos con incomparecencias pendientes de la clasificación oficial.</Nota>}
+      {fuente?.tipo !== "oficial" && (hayPend || G.orden_provisional) && <Nota>Orden provisional: hay equipos con incomparecencias pendientes de la clasificación oficial.</Nota>}
 
       <SecH titulo="Resultados" tag="por jornada" />
       <div className="e-jornadas" role="group" aria-label="Jornada">

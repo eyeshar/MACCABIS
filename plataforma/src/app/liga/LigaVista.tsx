@@ -4,7 +4,8 @@ import AvisoTarjeta from "@/components/AvisoTarjeta";
 import { textoColores } from "@/lib/colores";
 import LigaGrupoPanel from "@/components/liga/LigaGrupo";
 import { SecH } from "@/components/liga/Comunes";
-import { datosLiga, fichasPorNombre, grupoParaPantalla, hrefEquipo, hrefPartido, RIVALES, type Grupo } from "@/lib/estadisticas/liga";
+import { datosLiga, fichasPorNombre, grupoParaPantalla, hrefEquipo, hrefPartido, RIVALES, TEMPORADA_LIGA, type Grupo } from "@/lib/estadisticas/liga";
+import { cargarOficial } from "@/lib/clasificacionOficialFuente";
 import { diaLargo, hoyMadrid } from "@/lib/dias";
 import { cargarFuente } from "@/lib/eventos/fuente";
 import { GRUPOS_AJENOS, etiquetaGrupo } from "@/lib/gruposLiga";
@@ -26,7 +27,9 @@ export const metadata: Metadata = {
 // sesión, ?g=G5 es G1.
 export default async function LigaVista({ g, hoy: hoyPrueba }: { g?: string; hoy?: string }) {
   const hoy = hoyPrueba && /^\d{4}-\d{2}-\d{2}$/.test(hoyPrueba) ? hoyPrueba : hoyMadrid();
-  const { liga, colores, contra, proximos } = datosLiga(hoy, await cargarFuente()); // tabla de eventos (D151)
+  // Tabla de eventos (D151) y la oficial guardada por la rutina B (D210), a la vez.
+  const [fuente, oficial] = await Promise.all([cargarFuente(), cargarOficial(TEMPORADA_LIGA)]);
+  const { liga, colores, contra, proximos } = datosLiga(hoy, fuente);
   const pedido = g?.toUpperCase();
   const ajeno = pedido && (GRUPOS_AJENOS as readonly string[]).includes(pedido) && (await puedeVerLigaActual().catch(() => false))
     ? await cargarGrupoAjeno(await clienteSesion(), pedido, etiquetaGrupo(pedido)).catch(() => null) : null;
@@ -68,7 +71,7 @@ export default async function LigaVista({ g, hoy: hoyPrueba }: { g?: string; hoy
   return (
     <LigaGrupoPanel
       key={ajeno ? ajeno.grupo : grupo /* de un grupo a otro por la URL (G4 → G5), el panel empieza de cero */}
-      grupos={{ G1: grupoParaPantalla(liga.grupos.G1), G2: grupoParaPantalla(liga.grupos.G2) }} generado={liga.generado} colores={colores} contra={contra} grupoInicial={ajeno ? ajeno.grupo : grupo}
+      grupos={{ G1: grupoParaPantalla(liga.grupos.G1, oficial.G1), G2: grupoParaPantalla(liga.grupos.G2, oficial.G2) }} generado={liga.generado} colores={colores} contra={contra} grupoInicial={ajeno ? ajeno.grupo : grupo}
       ajeno={ajeno}
       enlaces={enlaces} partidos={partidos} proximos={bloqueProximos}
       sinRastro={RIVALES.rivales.filter((r) => r.sin_rastro).map((r) => r.id)}

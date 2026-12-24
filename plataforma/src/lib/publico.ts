@@ -6,6 +6,7 @@ import resumenJson from "@/data/historia_resumen.json";
 import calJson from "@/data/calendario.json";
 import { avisoDe, nombreRival, type Aviso, type Partido } from "@/lib/equipacion";
 import { NOMBRE_EQUIPO } from "@/lib/web";
+import { clasificacionParaWeb, textoFuente, type FuenteClasificacion, type OficialPorGrupo } from "@/lib/clasificacionOficial";
 import { diaDeLaSemana, sumarDias, sumarMinutos } from "@/lib/dias";
 
 // Datos PUBLICOS de la web (D76): todo sale de copias de data/ (npm run datos:sync), que ya se publican en GitHub
@@ -189,13 +190,23 @@ export function ultimosResultados(hoy: string) {
 type FilaClas = { pos: number; id: string; equipo: string; nuestro: boolean; pj: number; g: number; p: number; pf: number; pc: number; dif: number; pts: number | null };
 const LIGA = ligaJson as unknown as { clasificacion_estado: string; grupos: Record<"G1" | "G2", { nuestro: Equipo; jornadas_cargadas: number[]; clasificacion: FilaClas[] }> };
 
-export function clasificaciones() {
+/** Clasificación de G1 y G2 para la portada. Con `oficial` (la guardada por la rutina B, D210), la oficial manda si llega
+ *  a la última jornada con actas; si no, la calculada (clasificacionOficial.ts). */
+export function clasificaciones(oficial: OficialPorGrupo = {}) {
   return (["G1", "G2"] as const).map((g) => {
     const G = LIGA.grupos[g];
-    return { grupo: g, equipo: G.nuestro, tras: G.jornadas_cargadas.length ? Math.max(...G.jornadas_cargadas) : null, filas: G.clasificacion };
+    const c = clasificacionParaWeb(G.clasificacion, G.jornadas_cargadas, oficial[g]);
+    return { grupo: g, equipo: G.nuestro, tras: c.fuente.tras, fuente: c.fuente, filas: c.filas };
   });
 }
+/** El estado de la clasificación calculada que publica el pipeline (data/liga_<T>.json). */
 export const estadoClasificacion = () => LIGA.clasificacion_estado;
+/** La nota de debajo de la clasificación de la portada (D210): de dónde sale cada grupo. */
+export function notaClasificacion(grupos: { grupo: string; fuente: FuenteClasificacion }[]) {
+  if (grupos.every((g) => g.fuente.tipo === "calculada" && g.fuente.oficial == null)) return estadoClasificacion();
+  const textos = grupos.map((g) => textoFuente(g.fuente));
+  return textos.every((t) => t === textos[0]) ? textos[0] : grupos.map((g, i) => `${g.grupo}: ${textos[i]}`).join(" ");
+}
 
 /** Las 5 primeras y, si nuestro equipo va mas abajo, su fila aparte. */
 export function top(filas: FilaClas[], n = 5) {

@@ -308,6 +308,12 @@ console.log('\n== Pase de lista (D192): manda sobre la respuesta en vivo, sin co
   ok(iso(PL.finDelEvento({ fecha: '2026-10-28', inicio: '20:30:00', fin: '22:30:00' })) === '2026-10-28T21:30:00.000Z', 'se abre a la hora de fin (22:30 de Madrid)');
   ok(iso(PL.finDelEvento({ fecha: '2026-10-25', inicio: '09:00:00', fin: null })) === '2026-10-25T10:00:00.000Z', 'sin fin: inicio + 2 h (11:00 de Madrid, ya en horario de invierno)');
   ok(iso(PL.finDelEvento({ fecha: '2026-10-28', inicio: '23:00:00', fin: '00:30:00' })) === '2026-10-28T23:30:00.000Z', 'un fin pasada la medianoche, al día siguiente');
+  // D214: la Semana y el Calendario enseñan el evento hasta que termina, no hasta que empieza.
+  const acabado = (inicio, fin, t) => PL.haTerminado({ fecha: '2026-10-28', inicio, fin }, new Date(t));
+  ok(!acabado('20:30:00', '22:30:00', '2026-10-28T19:29:00Z') && !acabado('20:30:00', '22:30:00', '2026-10-28T20:30:00Z') && acabado('20:30:00', '22:30:00', '2026-10-28T21:30:00Z'), 'ha terminado: ni antes ni durante; sí a la hora de fin');
+  ok(!acabado('20:30:00', null, '2026-10-28T21:00:00Z') && acabado('20:30:00', null, '2026-10-28T21:30:00Z'), 'ha terminado, sin fin: a las 2 h de empezar');
+  ok(!acabado('22:30:00', null, '2026-10-28T20:00:00Z') && !acabado('22:30:00', null, '2026-10-28T22:00:00Z') && acabado('22:30:00', null, '2026-10-28T23:30:00Z'), 'ha terminado, sin fin y pasando la medianoche: nunca antes de empezar');
+  ok(!acabado(null, null, '2026-10-28T12:00:00Z') && acabado(null, null, '2026-10-28T22:59:00Z'), 'ha terminado, sin horas: al acabar el día');
   const rc = PL.recuentoPase(['a_tiempo', 'retraso', 'con_excusa', 'sin_excusa', 'lesion', 'no_convocado']);
   ok(rc.fueron === 2 && rc.retraso === 1 && rc.conExcusa === 1 && rc.sinExcusa === 1 && rc.lesion === 1 && rc.noConvocado === 1, 'recuento del pase');
 }

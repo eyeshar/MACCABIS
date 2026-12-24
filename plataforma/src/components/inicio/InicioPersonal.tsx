@@ -10,6 +10,7 @@ import { enSingular, juntarLineas, LINEA_SIN_RIVAL, LINEA_SIN_RIVAL_SINGULAR } f
 import { hhmm as hhmmF, pistaEfectiva, tituloEvento, type EventoFila } from "@/lib/eventos/dominio";
 import { cargarPendientesSemana } from "@/lib/gestion/pendientes";
 import { avisosDelFichero } from "@/lib/inicio/avisos";
+import { haTerminado } from "@/lib/eventos/paseDeLista";
 import { cuentasDeLaSemana, type CuentaGestion } from "@/lib/inicio/semanaGestor";
 import { temporadaDe } from "@/lib/publico";
 import {
@@ -146,7 +147,7 @@ export default async function InicioPersonal({ usuario, aviso }: { usuario: Usua
   if (!zona) {
     // Gestor sin ficha de jugador: las mismas tarjetas, sin botones de respuesta, con la barra de respuestas y el estado de
     // la convocatoria o de los grupos en primer plano.
-    const lista = (gestion?.eventos ?? []).filter((e) => e.estado === "programado" && madrid(e.fecha, hhmmF(e.inicio) ?? "23:59") > ahora);
+    const lista = (gestion?.eventos ?? []).filter((e) => e.estado === "programado" && !haTerminado(e, ahora));
     return (
       <main className="in sm" id="inicio">
         {cabecera}
@@ -171,6 +172,8 @@ export default async function InicioPersonal({ usuario, aviso }: { usuario: Usua
     cargarMiConvocatoria().catch(() => []), cargarMisGrupos(), cargarAvisosPersonales(),
   ]);
   const abierta = (u: Unidad) => u.eventos.some((e) => e.estado === "programado" && madrid(e.fecha, hhmm(e.inicio) ?? "00:00") > ahora);
+  // D214: la tarjeta sigue mientras se juega o se entrena (para ver quién va y quién falta), ya sin botones de respuesta.
+  const sinTerminar = (u: Unidad) => u.eventos.some((e) => e.estado === "programado" && !haTerminado(e, ahora));
   const todas = unidades(eventos);
   const limite = sumarDias(hoy, 14);
   // D152: entrenos que le salen como «No vas (puesto por defecto)» (solo lo suyo; nunca se nombra la marca).
@@ -194,7 +197,7 @@ export default async function InicioPersonal({ usuario, aviso }: { usuario: Usua
   // Su dorsal en cada equipo: si tiene uno por ficha, el de ese equipo; si no, el único que tiene.
   const dorsales = temporada?.dorsales ?? [];
   const dorsalDe = (eq: string) => (dorsales.length > 1 && dorsales.length === equiposJugador.length ? dorsales[equiposJugador.indexOf(eq as "MdA" | "MdL")] ?? null : dorsales[0] ?? null);
-  const proximos = todas.filter((u) => u.fecha <= hasta && (abierta(u) || u.eventos.every((e) => e.estado === "cancelado")));
+  const proximos = todas.filter((u) => u.fecha <= hasta && (sinTerminar(u) || u.eventos.every((e) => e.estado === "cancelado")));
   const grupoDe = (u: Unidad) => (u.eventos[0].tipo === "entreno" ? misGrupos.find((g) => g.evento_id === u.eventos[0].id) ?? null : null);
   // La tarjeta del pedido de ropa, SOLO si un gestor lo ha abierto a los jugadores (bloque 5: interruptor y fecha límite).
   // `abierta_ahora` la calcula la base (mi_zona, _campana_abierta) con la misma regla que pedidoVisibleParaJugadores.

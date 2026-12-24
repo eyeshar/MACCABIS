@@ -5,11 +5,11 @@ import { cargarMiZona } from "@/app/mi-zona/datos";
 import SinZona from "@/app/mi-zona/SinZona";
 import CalendarioMovil from "@/components/inicio/CalendarioMovil";
 import { FilaAgenda } from "@/components/inicio/piezas";
-import { madrid } from "@/lib/avisos/horario";
 import { miEnlace } from "@/lib/calendario/enlace";
 import { hoyMadrid } from "@/lib/dias";
 import { cargarEventos, cargarPistas } from "@/lib/eventos/datos";
 import { diaCorto, hhmm, pistaEfectiva, tituloEvento, type EventoFila } from "@/lib/eventos/dominio";
+import { haTerminado } from "@/lib/eventos/paseDeLista";
 import {
   cargarMiConvocatoria, cargarMisAusencias, cargarMisEventos, cargarMisGrupos, cargarMisRespuestas, misEntrenosPorDefecto,
 } from "@/lib/respuestas/jugador";
@@ -82,8 +82,7 @@ export default async function Calendario({ searchParams }: { searchParams: Promi
     // Gestor sin ficha de jugador: los eventos del club (sin respuesta propia), cada uno a su evento.
     if (!esGestor) return <SinZona />;
     const [todos, pistas] = await Promise.all([cargarEventos(supabase, { conPlanes: true }).catch(() => [] as EventoFila[]), cargarPistas(supabase).catch(() => [])]);
-    const terminado = (e: EventoFila) => madrid(e.fecha, hhmm(e.fin) ?? hhmm(e.inicio) ?? "23:59") <= ahora;
-    const lista = filtrar(todos, f, (e) => ({ tipo: e.tipo, equipo: e.equipo, plan: e.oficial === false })).filter((e) => (f.pasados ? terminado(e) : !terminado(e)));
+    const lista = filtrar(todos, f, (e) => ({ tipo: e.tipo, equipo: e.equipo, plan: e.oficial === false })).filter((e) => haTerminado(e, ahora) === f.pasados);
     if (f.pasados) lista.reverse();
     return (
       <main className="in cl" id="calendario">
@@ -110,10 +109,10 @@ export default async function Calendario({ searchParams }: { searchParams: Promi
   ]);
   const porDefecto = await misEntrenosPorDefecto(eventos, respuestas, ausencias).catch(() => new Set<string>());
   const enlace = await miEnlace(supabase, zona.jugador.person_id, base).catch(() => null);
-  const abierta = (u: Unidad) => u.eventos.some((e) => e.estado === "programado" && madrid(e.fecha, hhmm(e.inicio) ?? "00:00") > ahora);
-  const pasada = (u: Unidad) => u.eventos.every((e) => madrid(e.fecha, hhmm(e.fin) ?? hhmm(e.inicio) ?? "23:59") <= ahora);
+  // D214: lo que está en marcha sigue en la lista hasta que termina; entonces pasa a «Pasados».
+  const pasada = (u: Unidad) => u.eventos.every((e) => haTerminado(e, ahora));
   const lista = filtrar(unidades(eventos), f, (u) => ({ tipo: u.eventos[0].tipo, equipo: u.eventos.length > 1 ? "ambos" : u.eventos[0].equipo, plan: esPlan(u.eventos[0]) }))
-    .filter((u) => (f.pasados ? pasada(u) : abierta(u) || u.eventos.every((e) => e.estado === "cancelado")));
+    .filter((u) => (f.pasados ? pasada(u) : !pasada(u) || u.eventos.every((e) => e.estado === "cancelado")));
   if (f.pasados) lista.reverse();
   const grupoDe = (u: Unidad) => (u.eventos[0].tipo === "entreno" ? grupos.find((g) => g.evento_id === u.eventos[0].id) ?? null : null);
 

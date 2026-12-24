@@ -31,6 +31,15 @@ export function finDelEvento(e: { fecha: string; inicio: string | null; fin: str
   return madrid(e.fecha, "23:59");
 }
 
+/** ¿Ha terminado ya? (D214) Un evento en marcha sigue en la Semana y en el Calendario hasta su fin: es cuando se mira quién
+ *  falta. Nunca antes de empezar: sin hora de fin y desde las 22:00, `finDelEvento` da la vuelta a la medianoche. */
+export function haTerminado(e: { fecha: string; inicio: string | null; fin: string | null }, ahora: Date): boolean {
+  if (e.inicio && madrid(e.fecha, String(e.inicio).slice(0, 5)) > ahora) return false;
+  const fin = finDelEvento(e).getTime();
+  const vuelta = !e.fin && !!e.inicio && String(e.inicio).slice(0, 5) >= "22:00" ? 24 * 3600 * 1000 : 0;
+  return fin + vuelta <= ahora.getTime();
+}
+
 /** Lo que propone el pase si nadie lo ha pasado todavía: «por defecto se copia la respuesta» (D50).
  *  - En un partido con la convocatoria aprobada, quien no está en la de su equipo: «no convocado».
  *  - «Va»: fue, a tiempo. «No va» por lesión (su motivo o su ausencia): lesionado; por otro motivo: con excusa (avisó).

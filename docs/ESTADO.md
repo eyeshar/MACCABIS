@@ -9,6 +9,11 @@
 - **No cambian** los resultados por partido, las estadísticas ni la calculada del pipeline. La J1 de MdA cuenta 16-62 en la tabla de la web (D165 sustituida ahí).
 - **Pruebas en local:** `typecheck`, `pruebas:clasificacion-oficial`, `pruebas:clasificacion-oficial-rls` (nueva), `pruebas:navegacion` y `pruebas:humo` (las dos con la liga de `data/`, como en Actions: aquí no hay `fuentes_fbm/`). `test:regresion`, `test:liga` y `pruebas:liga` no se pudieron pasar en esta sesión (sin `fuentes_fbm/` ni `.cache-jdm/`): no se toca el pipeline ni `data/`.
 
+## Los entrenos y partidos se ven también mientras se juegan (24/12/2026; D214) — `claude/project-thread-1djhsk`
+
+- La Semana y el Calendario quitaban el evento al empezar y «Pasados» no lo enseñaba hasta el final. Ahora sigue en las dos listas hasta que termina, con quién va; las respuestas se cierran al empezar, como siempre.
+- Solo web (sin migración ni datos).
+
 ## J5 aplazada del MdA (20/12/2026): MdA 63–41 Nabuco TD, publicada con «pend. acta» (`ae8ac7f`); rutina B sin cambios
 
 - **Hojas** (S21, Enlace Móvil, a mano el domingo por la noche): la nuestra (G1 J5, 20/12, 12:15, Moratalaz P2) y la del otro aplazado del G1, **Chavalitros 42–41 Litros de Mahou** (G1 J8, 20/12, 13:30). Google Drive para Windows estaba cerrado en el PC: arrancado.

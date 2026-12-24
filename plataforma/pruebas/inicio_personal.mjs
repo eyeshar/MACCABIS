@@ -185,6 +185,40 @@ try {
   ok(await sinDesbordar(pj1280), 'jugador a 1280 px sin desbordamiento');
   await foto(pj1280, 'inicio_jugador_1280');
 
+  console.log('\n== D214: un entreno en marcha se puede consultar (Semana, Calendario y evento) hasta que termina');
+  // El reloj de las pruebas va desde las 10:00: el último entreno de la temporada pasa a hoy, de 09:30 a 13:00.
+  await personas(e.pila, { gestores: [['Carlos', 'carlos@pruebas.local', null]] });
+  const [enMarcha] = await sql`update public.eventos set fecha = ${hoy}, inicio = '09:30', fin = '13:00', quedada = '09:10'
+    where id = (select id from public.eventos where tipo = 'entreno' and estado = 'programado' and fecha > ${ent.fecha} order by fecha desc limit 1) returning id`;
+  await sql`insert into public.respuestas (evento_id, person_id, respuesta, origen) values (${enMarcha.id}, 'esteban-jon', 'va', 'jugador')
+    on conflict (evento_id, person_id) do update set respuesta = excluded.respuesta`;
+  const pc = await e.sesion('carlos@pruebas.local', 375);
+  const casos = [['jugador', pj], ['gestor con ficha', pi375], ['gestor sin ficha', pc]];
+  const tarjetaDe = (p) => p.getByTestId('tarjeta-semana').filter({ has: p.locator(`a[href="/evento/${enMarcha.id}"]`) });
+  const filaDe = (p) => p.locator(`a[data-testid="fila-agenda"][href="/evento/${enMarcha.id}"]`);
+  for (const [quien, p] of casos) {
+    await p.goto(`${APP}/`);
+    ok(await tarjetaDe(p).count() === 1, `${quien}: durante el entreno, su tarjeta sigue en la Semana`);
+    ok(!(await tarjetaDe(p).getByRole('button', { name: 'Voy', exact: true }).count()), `${quien}: ya sin botones de respuesta`);
+    if (quien !== 'jugador') ok(/van/.test(await tarjetaDe(p).getByTestId('franja-gestion').innerText()), `${quien}: con quién va en la franja GESTIÓN`);
+    await p.goto(`${APP}/calendario`);
+    ok(await filaDe(p).count() === 1, `${quien}: y en el Calendario`);
+    await p.goto(`${APP}/calendario?pasados=1`);
+    ok(await filaDe(p).count() === 0, `${quien}: todavía no en «Pasados»`);
+  }
+  await pj.goto(`${APP}/evento/${enMarcha.id}`);
+  const quienVa = pj.getByTestId('quien-va-numeros');
+  ok(await visto(quienVa) && /1\s*van/.test(await quienVa.innerText()), 'el jugador ve «Quién va» dentro del evento', await quienVa.innerText().catch(() => ''));
+  await sql`update public.eventos set fin = '09:45' where id = ${enMarcha.id}`;
+  for (const [quien, p] of casos) {
+    await p.goto(`${APP}/`);
+    const enSemana = await tarjetaDe(p).count();
+    await p.goto(`${APP}/calendario`);
+    const enCalendario = await filaDe(p).count();
+    await p.goto(`${APP}/calendario?pasados=1`);
+    ok(enSemana === 0 && enCalendario === 0 && await filaDe(p).count() === 1, `${quien}: al terminar, solo en «Pasados»`, `${enSemana} ${enCalendario}`);
+  }
+
   ok(!e.errores.length, 'sin errores de consola', e.errores.slice(0, 5).join(' | '));
 } catch (err) { console.error(err); sumar(); } finally {
   await e.parar();
